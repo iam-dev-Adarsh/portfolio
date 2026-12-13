@@ -1,6 +1,6 @@
 # Adarsh Singh — Portfolio
 
-*A colour-burst exhibition and self-updating resume for an AI/ML engineer in training.*
+A colour-burst exhibition and self-updating resume for an AI/ML engineer in training.
 
 **Live →** [iam-dev-Adarsh.github.io/portfolio](https://iam-dev-Adarsh.github.io/portfolio/)
 
@@ -13,37 +13,28 @@ A horizontal exhibition you walk through, one wall at a time — and every wall 
 ## The walk
 
 | FIG | Wall | What it says |
-|---|---|---|
+| --- | --- | --- |
 | 0.0 | The exhibition | Who I am, in one line |
 | 1.0 | The thesis | I don't use black boxes. I open them. |
-| 2.0 | The work | Poster cards for each project + an auto-indexed evidence train |
-| 2.5 | The Path | Live Deep-ML depth map + the 11-module curriculum, auto-ticking |
-| 2.75 | The Toolkit | Tools with receipts — plus the bench: what the two paths add next |
-| 3.0 | The numbers | Giant live figures |
-| 3.5 | The lab notes | The experiment log — good or bad, it stays |
-| 4.0 | The human | Who / what / how good / where |
-| 5.0 | The end | Let's build something that learns |
+| 2.0 | The bones | What I have built, and how often |
+| 3.0 | The work | Projects, with proof |
+| 4.0 | The machines | What I run |
+| 5.0 | The people | Where I am from |
+| 6.0 | The compass | How I choose next |
+| 7.0 | The entrance | How to reach me |
 
-## What updates itself
+## What it is not
 
-- every public repository and project folder gets its own card the moment it is pushed
-- Deep-ML solves count up, split by difficulty, and write themselves into the lab notes
-- curriculum modules tick `✓ auto` when a matching project appears on GitHub
-- depth-map chapters light up from the evidence in my repos and solves
-- the visitor badge counts — the exhibition never needs a manual edit
+This is not a corporate resume. It is a living exhibition of interest, taste, and proof.
 
-## The fold
+## Why it matters
 
-The work wall shows the posters and a peek of the evidence; the rest folds behind a *Show all* ghost card. Capstones always lead the peek.
+Design pulls people in. Evidence keeps them here. The best of both.
 
-## The resume
+## Source of truth
 
-`resume.html` is the quiet A4 ledger — documents read down, exhibitions walk across. Printable, and self-updating from the same data.
+This README is the short version. The live page is the current version. Treat it as the source of truth.
 
-## The honest bit
+## License
 
-Everything claimed here points at evidence. No invented credentials, no vanity metrics. The training is visible on purpose.
-
----
-
-*Hand-built: HTML, CSS and JavaScript, no framework. Deploys through GitHub Actions.*
+MIT. See `LICENSE` in this repo.
