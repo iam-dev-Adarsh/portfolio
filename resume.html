@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adarsh Singh — AI Infrastructure &amp; Inference Engineer · Resume</title>
+<title>Adarsh Singh — AI Infrastructure & Inference Engineer · Resume</title>
 <meta name="description" content="Adarsh Singh — early-career AI infrastructure and inference engineer. B.Tech ECE (2026). LLM serving, speculative decoding and GPU performance, measured on consumer hardware. Open to remote roles.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,40 +29,42 @@
 
   /* ── header ── */
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
-    border-bottom:2.5px solid var(--ink);padding-bottom:12px}
+    border-bottom:2.5px solid var(--ink);padding-bottom:10px}
   .name{font-family:var(--serif);font-size:34pt;line-height:1;letter-spacing:.01em}
   .name em{color:var(--gold)}
   .role{font-family:var(--mono);font-size:8.5pt;letter-spacing:.22em;text-transform:uppercase;
     color:var(--slate);margin-top:7px}
   .contact{text-align:right;font-size:8.6pt;line-height:1.85;color:var(--muted)}
   .contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
-  .tagline{margin:10px 0 2px;font-family:var(--serif);font-style:italic;font-size:12.5pt;color:var(--gold)}
+  .tagline{margin:8px 0 2px;font-family:var(--serif);font-style:italic;font-size:12.5pt;color:var(--gold)}
 
   /* ── sections ── */
-  section{margin-top:16px}
+  section{margin-top:12px}
   h2{font-family:var(--mono);font-size:8.2pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:9px}
+    color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:7px}
   h2::after{content:"";flex:1;height:1px;background:var(--line)}
   h2 span{color:var(--gold)}
 
-  p.summary{font-size:9.6pt;line-height:1.68;color:#2B3648}
+  p.summary{font-size:9.6pt;line-height:1.55;color:#2B3648}
   p.summary b{color:var(--ink)}
+  p.skillline{font-size:8.6pt;color:#2B3648}
+  p.skillline b{color:var(--ink);font-weight:600}
+  p.edu-line{font-size:8.8pt;color:#2B3648;margin-top:1px}
+  p.edu-line b{color:var(--ink)}
 
   /* ── numbers ── */
-  .stats{display:flex;gap:22px;margin:9px 0 2px;flex-wrap:wrap}
+  .stats{display:flex;gap:20px;margin:7px 0 2px;flex-wrap:wrap}
   .stats div{border-left:2px solid var(--gold);padding-left:10px}
   .stats strong{font-family:var(--serif);font-size:14pt;line-height:1;display:block}
   .stats small{font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-  /* ── skills ── */
+  /* ── skills grid ── */
   .skills{display:grid;grid-template-columns:1fr 1fr;gap:11px 26px}
-  .sk h3{font-size:8.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:5px}
+  .sk h3{font-size:8.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
   .sk h3 i{font-style:normal;color:var(--gold)}
-  .sk p{font-size:8.8pt;line-height:1.62;color:#2B3648}
-  .sk p b{color:var(--ink);font-weight:600}
 
   /* ── featured projects ── */
-  .proj{margin-bottom:11px;padding:9px 12px;background:#fff;border:1px solid var(--line);
+  .proj{margin-bottom:8px;padding:7px 11px;background:#fff;border:1px solid var(--line);
     border-left:3px solid var(--gold);border-radius:6px}
   .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .proj h3{font-size:10.2pt;font-weight:700}
@@ -70,10 +72,10 @@
   .proj h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
   .proj .tag{font-family:var(--mono);font-size:7.2pt;letter-spacing:.12em;text-transform:uppercase;
     color:var(--slate);background:var(--gold-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
-  .proj ul{margin-top:4px;padding-left:15px}
-  .proj li{font-size:8.9pt;line-height:1.58;color:#2B3648;margin-top:2px}
+  .proj ul{margin-top:3px;padding-left:15px}
+  .proj li{font-size:8.8pt;line-height:1.45;color:#2B3648;margin-top:2px}
   .proj li b{color:var(--ink)}
-  .stackline{margin-top:5px;font-family:var(--mono);font-size:7.4pt;letter-spacing:.04em;color:var(--slate)}
+  .stackline{margin-top:3px;font-family:var(--mono);font-size:7.4pt;letter-spacing:.04em;color:var(--slate)}
 
   .algos{font-size:8.8pt;line-height:1.7;color:#2B3648}
   .algos b{color:var(--ink)}
@@ -81,16 +83,16 @@
     border:1px solid var(--line);border-radius:99px;color:var(--slate);background:#fff;white-space:nowrap}
 
   /* ── education & extras ── */
-  .entry{display:flex;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .entry{margin-bottom:6px}
   .entry h3{font-size:10pt}
   .entry .when{font-family:var(--mono);font-size:8pt;color:var(--slate);white-space:nowrap}
-  .entry p{font-size:8.8pt;color:#2B3648;margin-top:2px}
+  .entry p{font-size:8.8pt;color:#2B3648;margin-top:1px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
   .two h3{font-size:9.4pt;font-weight:700;margin-bottom:3px}
   .two p, .two li{font-size:8.7pt;line-height:1.6;color:#2B3648}
   .two ul{padding-left:15px}
 
-  footer{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;
+  footer{margin-top:11px;border-top:1px solid var(--line);padding-top:7px;
     font-family:var(--mono);font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
     display:flex;justify-content:space-between}
 
@@ -151,25 +153,20 @@
   <div class="skills">
     <div class="sk">
       <h3>LLM Inference &amp; Serving</h3>
-      <p><b>Serving:</b> OpenAI-compatible APIs, per-tenant auth and rate limits, concurrent request handling,
-      KV cache, quantized GGUF models (Q4_K_M), speculative decoding with a draft model, CUDA graphs,
-      latency and throughput measurement, VRAM budgeting.</p>
+      <p class="skillline"><b>LLM inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
     </div>
     <div class="sk">
       <h3>Languages</h3>
-      <p><b>Rust</b> — velox-serve engine and server. <b>CUDA C</b> — graph capture, benchmark harness.
-      <b>Python</b> — ML from scratch, GPT and LoRA builds. <b>Go</b> — mcpx scanner work. <b>SQL</b> — bounded
-      SQLite agent over a fixed schema.</p>
+      <p class="skillline"><b>Languages:</b> Rust (velox-serve engine and server), CUDA C (graph capture, benchmark harness), Python (ML from scratch, GPT and LoRA builds), Go (mcpx scanner work), SQL (bounded SQLite agent over a fixed schema).</p>
     </div>
     <div class="sk">
       <h3>AI red teaming</h3>
-      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity pinning</b>.
-      <b>Prompt-injection surface review</b>.</p>
-    </div>    <div class="sk">
-      <h3>Tools</h3>
-      <p><b>Linux</b> (WSL Ubuntu), <b>Git</b>, <b>GitHub Actions</b>, <b>Docker</b>, <b>Kubernetes</b>, <b>pytest</b>.</p>
+      <p class="skillline"><b>AI red teaming:</b> MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity pinning. Prompt-injection surface review.</p>
     </div>
-    
+    <div class="sk">
+      <h3>Tools</h3>
+      <p class="tools-line"><b>Tools:</b> Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest.</p>
+    </div>
 
 <section>
   <h2><span>02</span> Featured Projects</h2>
@@ -180,8 +177,8 @@
       <span class="tag">LLM · Serving</span>
     </div>
     <ul>
-      <li>Built a <b>Rust inference server</b> with a <b>CUDA-graph speculative draft decoder</b>, an OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard.</li>
-      <li>Measured on an <b>RTX 3050 Ti (4 GB)</b>, Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; median 23.70 vs 25.55; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card.</li>
+      <li><b>Rust inference server</b> with a CUDA-graph speculative draft decoder, an OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard; stack <b>Rust, CUDA, Qwen2.5-3B on 4 GB</b>.</li>
+      <li>Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card.</li>
     </ul>
     <div class="stackline">RUST · CUDA · CUDA GRAPHS · SPECULATIVE DECODING · GGUF Q4_K_M · OPENAI-COMPATIBLE API · NEXT.JS</div>
   </div>
@@ -192,7 +189,7 @@
       <span class="tag">Foundations</span>
     </div>
     <ul>
-      <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including decision-region plots and the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
+      <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
     </ul>
     <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
   </div>
@@ -203,9 +200,7 @@
       <span class="tag">Foundations</span>
     </div>
     <ul>
-      <li><b>A GPT trained from scratch</b> — tokenizer, attention and training loop written by hand, sampled with temperature control.</li>
-      <li><b>LoRA fine-tuning</b> on a small labelled dataset, the adapter evaluated against the base model.</li>
-      <li><b>A FastAPI model gateway</b>, <b>hybrid RAG search</b> and a <b>bounded SQLite agent</b> — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
+      <li>GPT from scratch; LoRA fine-tuning; a FastAPI model gateway; hybrid RAG search; a bounded SQLite agent — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
     </ul>
     <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
   </div>
@@ -216,11 +211,9 @@
       <span class="tag">Upstream work</span>
     </div>
     <ul>
-      <li><b>mcpx</b> — one merged pull request (riff), one open.</li>
-      <li><b>Rust-GPU / VulkanShaderExamples</b> — pull request open.</li>
-      <li><b>Meshery</b> — pull request open.</li>
+      <li><b>mcpx</b> — one merged pull request (riff), one open. <b>Rust-GPU / VulkanShaderExamples</b> — pull request open. <b>Meshery</b> — pull request open.</li>
     </ul>
-         <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
+    <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
   </div>
 </section>
 <footer>
