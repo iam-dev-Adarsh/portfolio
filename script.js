@@ -71,11 +71,10 @@ const CONFIG = {
   now: "Now: deploying velox-serve to a live GPU demo. Next: load tests and launch."
 };
 /* ═══════════════════ END CONFIG ═══════════════════ */
+window.CONFIG = CONFIG;
 
 /* render the now line from CONFIG */
 (function(){
   var el = document.getElementById('now-line');
-  if(el && window.CONFIG && window.CONFIG.now) el.textContent = window.CONFIG.now;
+  if(el && CONFIG && CONFIG.now) el.textContent = CONFIG.now;
 })();
-
-window.CONFIG = CONFIG;
