@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ═══ Resume — Navy & Gold identity. Print: A4, 2 pages. ═══ */
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:10mm}
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
     --ink:#0A1526; --muted:#5A6475; --line:#E3DCCF; --paper:#FAF8F5;
@@ -39,9 +39,9 @@
   .tagline{margin:8px 0 2px;font-family:var(--serif);font-style:italic;font-size:12.5pt;color:var(--gold)}
 
   /* ── sections ── */
-  section{margin-top:12px}
+  section{margin-top:8px}
   h2{font-family:var(--mono);font-size:8.2pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:7px}
+    color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:3px}
   h2::after{content:"";flex:1;height:1px;background:var(--line)}
   h2 span{color:var(--gold)}
 
@@ -64,8 +64,8 @@
   .sk h3 i{font-style:normal;color:var(--gold)}
 
   /* ── featured projects grid ── */
-  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
-  .proj{margin-bottom:0;padding:7px 11px;background:#fff;border:1px solid var(--line);
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  .proj{margin-bottom:0;padding:6px 10px;background:#fff;border:1px solid var(--line);
     border-left:3px solid var(--gold);border-radius:6px}
   .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .proj h3{font-size:10.2pt;font-weight:700}
@@ -141,10 +141,10 @@
     <b>Early-career AI infrastructure and inference engineer</b>, 2026 B.Tech (ECE) graduate. I build LLM serving systems and measure them on consumer hardware: a Rust server with a <b>CUDA-graph speculative draft decoder</b>, an OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.
   </p>
   <div class="stats">
-    <div><strong>25.61</strong><small>tok/s · speculative decode</small></div>
-    <div><strong>+10.7%</strong><small>over plain decoding</small></div>
+    <div><strong>25.61</strong><small>tok/s · spec decode</small></div>
+    <div><strong>+10.7%</strong><small>vs plain</small></div>
     <div><strong>20/20</strong><small>greedy parity</small></div>
-    <div><strong>16/16</strong><small>concurrent on 4 GB</small></div>
+    <div><strong>16/16</strong><small>concurrent 4 GB</small></div>
     <div><strong>1.94 GB</strong><small>VRAM · Q4_K_M</small></div>
   </div>
 </section>
