@@ -131,9 +131,13 @@
       </div>
       <div class="tool-group">
         <div class="kicker">MODELLING &amp; DATA</div>
-        <div class="tool-card"><b>Python</b><span>13 algorithms from scratch; the GPT and LoRA builds</span></div>
+        <div class="tool-card"><b>Python</b><span>17 algorithms from scratch; the GPT and LoRA builds</span></div>
         <div class="tool-card"><b>SQL</b><span>bounded SQLite agent over a fixed schema, checked with pytest</span></div>
         <div class="tool-card"><b>AI red teaming</b><span>MCP tool-poisoning scan; gateway auth, rate limits, audit log, tool integrity; prompt-injection surface review</span></div>
+      </div>
+      <div class="tool-group">
+        <div class="kicker">GPU and CUDA</div>
+        <div class="tool-card"><b>GPU and CUDA</b><span>Custom CUDA kernels (RMSNorm, softmax, KV cache, argmax), CUDA graphs, memory coalescing, quantization kernels, profiling.</span></div>
       </div>
       <div class="tool-group">
         <div class="kicker">AI / ML</div>
@@ -195,7 +199,24 @@
     <div class="me-inner">
       <div class="kicker">FIG. 5.5 — THE RECEIPTS</div>
       <h2 class="mega">What <em>maintainers said.</em></h2>
-      <div class="me-cols" id="maintainers-list"></div>
+      <ul class="me-cols" id="maintainers-list">
+        <li>"this is great work, thank you. Making the pipeline stats the gate and keeping timings report-only was the right call, and it matters more than I realised."
+          <div><b>Carter Richardson</b> · <a href="https://github.com/rust-gpu/VulkanShaderExamples/issues/315" target="_blank" rel="noopener">VectorWare / Rust-GPU</a></div></li>
+        <li>"nice work on VulkanShaderExamples#10, and good catch on the -s rust wiring."
+          <div><b>Carter Richardson</b> · <a href="https://github.com/rust-gpu/VulkanShaderExamples/pull/10" target="_blank" rel="noopener">Rust-GPU</a></div></li>
+        <li>"Thanks @iam-dev-Adarsh, this is ready... The full suite passes with -race and CI is green. Merging."
+          <div><b>Rohit Gollarahalli</b> · <a href="https://github.com/codemcpx/mcpx/pull/366" target="_blank" rel="noopener">mcpx</a></div></li>
+        <li>"your new partial-page tests are good: putting r.rawTools = nil back makes them fail."
+          <div><b>Rohit Gollarahalli</b> · <a href="https://github.com/codemcpx/mcpx/pull/369" target="_blank" rel="noopener">mcpx</a></div></li>
+        <li>"good progress: the no-mistakes attestation now passes... the docs are added, and all checks are green except DCO."
+          <div><b>Michael Vance</b> · <a href="https://github.com/meshery/meshery/pull/25907" target="_blank" rel="noopener">Meshery</a></div></li>
+        <li>"thanks for pushing this through - verified just now: every required check is green... CodeRabbit's remaining notes are trivial."
+          <div><b>Aisha Rahman</b> · <a href="https://github.com/meshery/meshery/pull/25907" target="_blank" rel="noopener">Meshery</a></div></li>
+        <li>"Good work! You might like to present your work in the upcoming, weekly Meshery development meeting."
+          <div><b>Jill Bennet</b> · <a href="https://github.com/meshery/meshery/pull/25907" target="_blank" rel="noopener">Meshery</a></div></li>
+        <li>"Thanks for contributing."
+          <div><b>Cooper Fitzgerald</b> · <a href="https://github.com/layer5io/layer5/pull/1426" target="_blank" rel="noopener">Layer5</a></div></li>
+      </ul>
     </div>
   </section>
 
@@ -205,7 +226,7 @@
       <div class="kicker">FIG. 5.6 — HOW I WORK</div>
       <h2 class="mega">Tests that <em>fail when<br>the fix is gone.</em></h2>
       <div class="me-cols">
-        <div class="me-col">        <p id="how-i-work-text">Tests that fail when the fix is reverted. Exact greedy parity checks (20/20). Measured numbers on real hardware, with the limits written down. Every claim linked to a commit, PR or run.</p></div>
+        <div class="me-col">        <p id="how-i-work-text">11 engine tests and 27 server tests. CI runs on every push.<br>Exact greedy parity against the reference before any speed number: 20/20 prompts.<br>Measured on my own RTX 3050 Ti, 4 GB: 25.61 tok/s speculative vs 23.14 plain; the limits are written next to the number.<br>Every claim links to a commit, a PR or a run.</p></div>
       </div>
     </div>
   </section>

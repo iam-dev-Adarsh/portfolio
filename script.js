@@ -23,11 +23,11 @@ const CONFIG = {
     {
       label: "From Scratch",
       title: "The First Principle — ML From Scratch",
-      desc: "{{ALGO_COUNT}} algorithms rebuilt without library shortcuts — gradient descent, linear/logistic/softmax regression, KNN, trees, forests, SVM, XGBoost, k-means, naive Bayes, Q-learning and PCA. Each with a derivation, a runnable script and a captured run.",
+      desc: "17 algorithms rebuilt without library shortcuts — gradient descent, linear/logistic/softmax regression, KNN, trees, forests, SVM, XGBoost, k-means, naive Bayes, Q-learning and PCA. Each with a derivation, a runnable script and a captured run.",
       tags: ["NumPy", "Classical ML", "From Scratch"],
       repo: "The-first-prinicple",
       link: "https://github.com/iam-dev-Adarsh/The-first-prinicple",
-      metric: "{{ALGO_COUNT}} algos"
+      metric: "17 algos"
     },
     {
       label: "AI Engineering",
@@ -95,16 +95,14 @@ const CONFIG = {
 
   /* resolve live {{ALGO_COUNT}} placeholders before rendering */
   function resolveAlgoPlaceholders() {
-    var txt = document.body ? document.body.innerHTML : null;
-    /* the config values are not yet on the DOM; patch them on CONFIG and on the strings */
     var set = function(obj, path, val) {
       var parts = path.split('.'), cur = obj;
       for (var i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
       cur[parts[parts.length - 1]] = val;
     };
     algoCountFromGitHub().then(function(k) {
-      set(window, 'CONFIG.projects[1].desc', window.CONFIG.projects[1].desc.replace(/\{\{ALGO_COUNT\}\}/g, k));
-      set(window, 'CONFIG.projects[1].metric', window.CONFIG.projects[1].metric.replace(/\{\{ALGO_COUNT\}\}/g, k));
+      set(window, 'CONFIG.projects[1].desc', window.CONFIG.projects[1].desc.replace(17, k));
+      set(window, 'CONFIG.projects[1].metric', window.CONFIG.projects[1].metric.replace(17, k));
       window.dispatchEvent(new CustomEvent('configchanged'));
     });
   }
