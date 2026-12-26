@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    THE EXHIBITION — scroll mechanics + living content
    - wheel / drag / arrow keys drive the horizontal walk
-   - work cards render from CONFIG.projects + live GitHub repos
+   - work cards render from CONFIG.projects + open-source work + live GitHub repos
    - socials render from CONFIG.socials
    - window.__renderExhibit(d) is called by live.js on every refresh,
      so new repos appear in the walk automatically
@@ -87,15 +87,6 @@
 
   /* ═══ living content ═══ */
 
-  /* honest headline metrics per curated project */
-  const METRICS = {
-    "Deep-ML — Practice Kernel": "30 solved",
-    "The First Principle — ML From Scratch": "13 algos",
-    "Shakespeare Text Generator (LSTM)": "1.1M chars",
-    "Self-Driving Car — NEAT NeuroEvolution": "2,604→6,245",
-    "CIFAR-10 Image Classifier (CNN)": "63.32%",
-    "Fake or Real — News Classifier": "TF-IDF"
-  };
   const POPS = [
     ["#FFD233", "#17141B"], ["#2D7FF9", "#F7F4EE"], ["#17B26A", "#F7F4EE"],
     ["#E5297F", "#F7F4EE"], ["#F26B3A", "#17141B"], ["#8B5CF6", "#F7F4EE"]
@@ -137,12 +128,30 @@
       link: p.link || "#",
       tags: p.tags || [],
       badge: p.label || "PROJECT",
-      metric: METRICS[p.title] || p.label || "PROJECT"
+      metric: p.metric || (p.tags && p.tags[0]) || "PROJECT"
     }));
   }
 
+  /* open-source work — one short card per project, no zeros */
+  function openSourceCards() {
+    return ((window.CONFIG && CONFIG.openSource) || []).map(o => ({
+      title: o.name,
+      desc: o.desc,
+      link: o.url,
+      tags: o.tags || ["Open Source"],
+      badge: "OPEN SOURCE",
+      metric: o.metric,
+      mini: true
+    }));
+  }
+
+  /* non-project folders that must never become a card */
+  const NOT_A_PROJECT = /^(\.|_)|^(assets?|img|images?|data|datasets?|docs?|documentation|notebooks?|scripts?|src|source|tests?|examples?|benchmarks?|config|configs|utils?|lib|bin|target|build|dist|node_modules|static|public|logs?|results?|outputs?|checks?|templates?|ci)$/i;
+  const isProjectFolder = name => !!name && !NOT_A_PROJECT.test(name) && !name.startsWith(".");
+
   function autoCards(d) {
     const curated = new Set((window.CONFIG && CONFIG.projects || []).map(p => p.repo).filter(Boolean));
+    ((window.CONFIG && CONFIG.openSource) || []).forEach(o => o.repo && curated.add(o.repo));
     const repos = (d.repoList || [])
       .filter(r => !curated.has(r.name))
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
@@ -155,29 +164,25 @@
         metric: r.language || "NEW",
         mini: true
       }));
-    /* every folder of the indexed repos gets its own evidence card —
-       a new algorithm, build or capstone shows up the moment it is pushed */
-    const folders = (d.algoList || []).map(a => ({
+    /* every real project folder of the indexed repos gets an evidence card */
+    const folders = (d.algoList || []).filter(a => isProjectFolder(a.raw || a.name)).map(a => ({
       title: a.name,
-      desc: a.kind === "algorithm" ? "Derived, implemented from scratch and documented with a captured run."
-        : a.kind === "capstone" ? "Curriculum capstone — planned, built and documented. This card appeared by itself the moment its folder did."
+      desc: a.kind === "algorithm"
+        ? "Derived, implemented from scratch and documented with a captured run."
         : "Trained, measured and documented — results and limits in the repo.",
       link: a.html_url,
       tags: [a.repo],
-      badge: "AUTO-INDEXED · " + (a.kind === "algorithm" ? "ALGORITHM" : a.kind === "capstone" ? "CAPSTONE" : "BUILD"),
+      badge: "AUTO-INDEXED · " + (a.kind === "algorithm" ? "ALGORITHM" : "BUILD"),
       metric: (a.kind || "folder").toUpperCase(),
       kind: a.kind,
       mini: true
     }));
-    /* capstones lead the evidence, then repos (newest first), then folders */
-    const capstones = folders.filter(f => f.kind === "capstone");
-    const rest = folders.filter(f => f.kind !== "capstone");
-    return capstones.concat(repos, rest);
+    return repos.concat(folders);
   }
 
   function renderWork(d) {
     if (!workRow) return;
-    const cards = curatedCards().concat(d ? autoCards(d) : []);
+    const cards = curatedCards().concat(openSourceCards(), d ? autoCards(d) : []);
     /* the wall shows the posters + a peek of the evidence; the rest folds away */
     let seen = 0;
     cards.forEach(c => { if (c.mini && ++seen > 3) c.hidden = true; });
@@ -197,8 +202,8 @@
       more.querySelector(".mc-cta").textContent = collapsing ? `Show all ${hiddenCount} →` : "Show less ↑";
     });
     if (autoNote && d) {
-      const folders = (d.algoList || []).length;
-      autoNote.textContent = `${d.repoList.length} repositories${folders ? ` + ${folders} folders` : ""} indexed live from GitHub — new work appears in this walk automatically.`;
+      const folders = (d.algoList || []).filter(a => isProjectFolder(a.raw || a.name)).length;
+      autoNote.textContent = `${d.repoList.length} repositories${folders ? ` + ${folders} project folders` : ""} indexed live from GitHub — new work appears in this walk automatically.`;
     }
   }
   renderWork(null);
@@ -213,53 +218,13 @@
   }
   renderSocials();
 
-  /* ── 2.5 · THE PATH — deep-path chips + curriculum auto-ticks ── */
-  function renderPath(d) {
-    d = d || {};
-    const cfg = window.CONFIG || {};
-    const blob = ((d.repoList || []).map(r => `${r.name} ${r.description || ""}`).join(" ") + " " +
-                  (d.algoList || []).map(a => a.name).join(" ") + " " +
-                  (d.solves || []).map(s => s.title || "").join(" ")).toLowerCase();
-    const kwHit = kws => (kws || []).some(k => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").trim()}([^a-z]|$)`).test(blob));
-
-    const dp = document.getElementById("dp-map");
-    if (dp) {
-      dp.innerHTML = (cfg.deepPath || []).map(([zone, depth, chapters]) => `
-        <div class="dp-zone"><div class="dp-zname">${esc(zone)}<em>${esc(depth)}</em></div><div class="dp-chips">${
-          chapters.map(([name, concepts, kws]) => {
-            const hits = kws.filter(k => kwHit([k])).length;
-            const st = hits >= Math.max(3, Math.ceil(kws.length * .2)) ? "done" : hits > 0 ? "active" : "next";
-            return `<span class="dp-chip ${st}" title="${hits} signals matched"><i></i>${esc(name)}</span>`;
-          }).join("")
-        }</div></div>`).join("");
-    }
-
-    const track = (cfg.learningTracks || []).find(t => /ai.?engineering|curriculum/i.test(t.source || t.name || "") && t.modules)
-      || (cfg.learningTracks || []).find(t => t.modules);
-    const mods = track && track.modules ? track.modules : [];
-    const pcts = mods.map(m => kwHit(m[4]) ? 100 : (m[1] || 0));
-    const list = document.getElementById("mod-list");
-    if (list) {
-      list.innerHTML = mods.map((m, i) => {
-        const done = pcts[i] >= 100;
-        return `<div class="mod-row ${done ? "done" : ""}">
-          <span class="mk">${done ? "✓ auto" : "○"}</span>
-          <span><b class="mn">${esc(m[0])}</b><em class="mp">${esc(m[3] || "")}</em></span>
-          <span class="mv">${done ? "" : (pcts[i] ? pcts[i] + "%" : "—")}</span>
-        </div>`;
-      }).join("");
-    }
-    const cp = document.getElementById("cur-pct");
-    if (cp && pcts.length) cp.textContent = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) + "%";
-  }
-
   /* ── 3.5 · THE LAB NOTES — the honest experiment log ── */
   const LAB = [
-    ["2026-11-22","Cholesky without a diagonal shift","Is a raw Cholesky solve stable for near-singular matrices?","Failed for condition number > 1e8. Adding εI fixed it — logged as a first-principles numerics lesson.","https://github.com/iam-dev-Adarsh/deep-ml"],
-    ["2026-11-20","Temperature sweep on the LSTM","Does sampling temperature trade coherence for invention monotonically?","Yes: T=0.2 → meter-perfect boilerplate, T=0.8 → novel but broken words. Sweet spot ≈ 0.4–0.5.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/0.RRN_text_generator"],
-    ["2026-11-17","NEAT: mutation rate vs. speciation","Do higher mutation rates help or fragment the population?","Without speciation, innovations die young. With it, fitness climbed 2,604 → 6,245 in 4 generations.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/1.Self_driving_AI_game"],
+    ["2026-12-18","Speculative decoding on a 4 GB card","Does a CUDA-graph draft decoder pay for its extra VRAM?","Yes, slightly: mean 23.14 → 25.61 tok/s (+10.7%) for 1.94 → 2.36 GB of VRAM. Median 23.70 vs 25.55, greedy parity 20/20.","https://github.com/iam-dev-Adarsh/velox-serve"],
+    ["2026-11-20","Temperature sweep on the LSTM","Does sampling temperature trade coherence for invention monotonically?","Yes: T=0.2 → meter-perfect boilerplate, T=0.8 → novel but broken words. Sweet spot ≈ 0.4–0.5.","https://github.com/iam-dev-Adarsh?tab=repositories#0.RRN_text_generator"],
+    ["2026-11-17","NEAT: mutation rate vs. speciation","Do higher mutation rates help or fragment the population?","Without speciation, innovations die young. With it, fitness climbed 2,604 → 6,245 in 4 generations.","https://github.com/iam-dev-Adarsh?tab=repositories#1.Self_driving_AI_game"],
     ["2026-11-15","Feature scaling in hand-written GD","Does my from-scratch gradient descent survive unscaled features?","It diverged. Standardising inputs first was the single biggest fix — now standard in all my implementations.","https://github.com/iam-dev-Adarsh/The-first-prinicple"],
-    ["2026-11-12","Honest evaluation of the CNN","Should I report CIFAR-10 accuracy as-is or tune until it looks good?","Reported 63.32% as-is, with the limitation written in the README. Trust > vanity metrics.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/3.IMG_Classifier_TFandCNN"]
+    ["2026-11-12","Honest evaluation of the CNN","Should I report CIFAR-10 accuracy as-is or tune until it looks good?","Reported 63.32% as-is, with the limitation written in the README. Trust > vanity metrics.","https://github.com/iam-dev-Adarsh?tab=repositories#3.IMG_Classifier_TFandCNN"]
   ];
   function renderLab() {
     const host = document.getElementById("exp-list");
@@ -277,15 +242,13 @@
       </article>`).join("");
   }
   renderLab();
-  renderPath(window.__lastData || {});
 
   /* live.js calls this on every refresh — the walk keeps itself current */
-  window.__renderExhibit = d => { renderWork(d); renderPath(d); };
+  window.__renderExhibit = d => { renderWork(d); };
   /* reconcile: live data may land before or after this script — catch both */
   const reconcile = () => {
     if (!window.__lastData) return false;
     renderWork(window.__lastData);
-    renderPath(window.__lastData);
     return true;
   };
   if (!reconcile()) {

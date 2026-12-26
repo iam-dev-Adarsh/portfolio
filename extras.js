@@ -1,7 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   EXTRAS — items 1–12: write-ups UI, heatmap, theme presets,
-   keyboard nav, scroll ring, metrics, demos, explorer,
-   experiments log, roadmap, resume hooks.
+   EXTRAS — write-ups UI, heatmap, theme presets, keyboard nav,
+   scroll ring, roadmap, experiments log, resume hooks.
    ═══════════════════════════════════════════════════════════════ */
 (() => {
   const $ = (s, c=document) => c.querySelector(s);
@@ -94,18 +93,15 @@
   /* ─── 8. LIVE METRICS WIDGET ─── */
   (async () => {
     try {
-      const r = await fetch("https://raw.githubusercontent.com/iam-dev-Adarsh/deep-ml/main/progress.json", {cache:"no-store"});
+      const r = await fetch("https://api.github.com/repos/iam-dev-Adarsh/velox-serve", {cache:"no-store"});
       const d = await r.json();
-      const items = Object.values(d.items || {});
-      const lines = items.reduce((s, v) => s + (v.lines || 0), 0);
-      const langs = {};
-      items.forEach(v => { langs[v.language || "python"] = (langs[v.language || "python"] || 0) + 1; });
+      if (!d || !d.name) return;
       const bar = document.createElement("div");
       bar.className = "metrics-strip reveal";
       bar.innerHTML = `
-        <span>∑ <b>${lines.toLocaleString()}</b> lines of hand-written ML code</span>
-        <span>◷ <b>${items.length}</b> solutions logged</span>
-        <span>↺ every push auto-syncs</span>`;
+        <span>⚡ <b>25.61</b> tok/s speculative on a 4 GB RTX 3050 Ti</span>
+        <span>↗ <b>+10.7%</b> over plain decoding</span>
+        <span>↺ updated ${new Date(d.pushed_at).toISOString().slice(0, 10)}</span>`;
       const anchor = $("#chips");
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
       if (window.__revealObserve) window.__revealObserve(bar);
@@ -114,15 +110,14 @@
 
   /* ─── 10. ROADMAP + 11. EXPERIMENTS ─── */
   const ROADMAP = [
-    ["Deep-ML deep dive (live)", 50, "active"],
-    ["Curriculum: Production AI", 20, "next"],
-    ["Curriculum: Agents", 15, "next"],
-    ["Curriculum: Evaluation", 10, "next"],
-    ["Curriculum: Inference & Serving", 5, "next"],
-    ["Capstone projects (3)", 0, "next"],
+    ["Speculative decoding on small GPUs", 80, "strong"],
+    ["CUDA graphs for decode", 70, "strong"],
+    ["Quantization (GGUF Q4_K_M)", 75, "strong"],
     ["Numerical linear algebra", 65, "strong"],
     ["Classical ML from scratch", 92, "strong"],
-    ["Deep learning fundamentals", 78, "strong"]
+    ["Deep learning fundamentals", 78, "strong"],
+    ["Kernel writing (CUDA, Triton)", 35, "active"],
+    ["Multi-tenant serving", 45, "active"]
   ];
   const roadmapEl = $("#roadmap-list");
   if (roadmapEl) {
@@ -134,11 +129,11 @@
   }
 
   const EXPERIMENTS = [
-    ["2026-11-22","Cholesky without a diagonal shift","Is a raw Cholesky solve stable for near-singular matrices?","Failed for condition number > 1e8. Adding εI fixed it — logged as a first-principles numerics lesson.","https://github.com/iam-dev-Adarsh/deep-ml"],
-    ["2026-11-20","Temperature sweep on the LSTM","Does sampling temperature trade coherence for invention monotonically?","Yes: T=0.2 → meter-perfect boilerplate, T=0.8 → novel but broken words. Sweet spot ≈ 0.4–0.5.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/0.RRN_text_generator"],
-    ["2026-11-17","NEAT: mutation rate vs. speciation","Do higher mutation rates help or fragment the population?","Without speciation, innovations die young. With it, fitness climbed 2,604 → 6,245 in 4 generations.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/1.Self_driving_AI_game"],
+    ["2026-12-18","Speculative decoding on a 4 GB card","Does a CUDA-graph draft decoder pay for its extra VRAM?","Yes, slightly: mean 23.14 → 25.61 tok/s (+10.7%) for 1.94 → 2.36 GB of VRAM. Greedy parity 20/20.","https://github.com/iam-dev-Adarsh/velox-serve"],
+    ["2026-11-20","Temperature sweep on the LSTM","Does sampling temperature trade coherence for invention monotonically?","Yes: T=0.2 → meter-perfect boilerplate, T=0.8 → novel but broken words. Sweet spot ≈ 0.4–0.5.","https://github.com/iam-dev-Adarsh?tab=repositories#0.RRN_text_generator"],
+    ["2026-11-17","NEAT: mutation rate vs. speciation","Do higher mutation rates help or fragment the population?","Without speciation, innovations die young. With it, fitness climbed 2,604 → 6,245 in 4 generations.","https://github.com/iam-dev-Adarsh?tab=repositories#1.Self_driving_AI_game"],
     ["2026-11-15","Feature scaling in hand-written GD","Does my from-scratch gradient descent survive unscaled features?","It diverged. Standardising inputs first was the single biggest fix — now standard in all my implementations.","https://github.com/iam-dev-Adarsh/The-first-prinicple"],
-    ["2026-11-12","Honest evaluation of the CNN","Should I report CIFAR-10 accuracy as-is or tune until it looks good?","Reported 63.32% as-is, with the limitation written in the README. Trust > vanity metrics.","https://github.com/iam-dev-Adarsh/python-ai-projects/tree/main/3.IMG_Classifier_TFandCNN"]
+    ["2026-11-12","Honest evaluation of the CNN","Should I report CIFAR-10 accuracy as-is or tune until it looks good?","Reported 63.32% as-is, with the limitation written in the README. Trust > vanity metrics.","https://github.com/iam-dev-Adarsh?tab=repositories#3.IMG_Classifier_TFandCNN"]
   ];
   const expEl = $("#exp-list");
   if (expEl) {

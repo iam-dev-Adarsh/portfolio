@@ -1,29 +1,34 @@
 /* ═══════════════════════════════════════════════════════════════
    LIVE GITHUB LAYER
-   - Updates hero stats, Deep-ML panel, activity feed, repo chips
-   - Auto-indexes EVERY public repo into #repo-grid
-   - Future repos appear automatically with generated design/placeholders
+   - Updates activity feed and repo chips
+   - Auto-indexes public project repos into #repo-grid
+   - Skips .github, hidden folders, forks and non-project folders
    No API key. Cached fallback. Graceful on rate limits.
    ═══════════════════════════════════════════════════════════════ */
 (() => {
   const USER = "iam-dev-Adarsh";
   const API = "https://api.github.com";
-  const RAW = "https://raw.githubusercontent.com";
-  const PROGRESS = `${RAW}/${USER}/deep-ml/main/progress.json`;
-  const CACHE = "av_live_v3";
+  const CACHE = "av_live_v4";
   const TTL = 3 * 60 * 1000;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const CURATED_REPOS = new Set((window.CONFIG?.projects || []).map(p => p.repo).filter(Boolean));
+  /* forks kept on purpose: these are the forks where my commits live */
+  const FORK_ALLOW = new Set(["mcpx", "VulkanShaderExamples", "meshery"]);
+  /* repos that are not projects: my profile README and this site's own source */
+  const SKIP_REPOS = new Set([USER.toLowerCase(), "portfolio", "ai-engineering-capstones"]);
+
+  /* folders that are not projects: hidden, tooling, assets, docs, build output */
+  const NOT_A_PROJECT = /^(\.|_)|^(assets?|img|images?|data|datasets?|docs?|documentation|notebooks?|scripts?|src|source|tests?|examples?|benchmarks?|config|configs|utils?|lib|bin|target|build|dist|node_modules|static|public|logs?|results?|outputs?|checks?|templates?|ci)$/i;
+  const isProjectFolder = name => !!name && !NOT_A_PROJECT.test(name) && !name.startsWith(".");
 
   const FALLBACK = {
-    solved: 30, diff: {easy:13, medium:14, hard:3}, algos: 13, projects: 4, repos: 5,
-    latest: {title:"Least-Norm Solution of an Underdetermined System", at:"2026-11-22T16:45:07Z", difficulty:"medium"},
+    algos: 13, projects: 4, repos: 5,
     events: [],
     repoList: [
-      {name:"deep-ml", html_url:"https://github.com/iam-dev-Adarsh/deep-ml", description:"Hand-written Deep-ML solutions with coverage tracking — 30 problems across linear algebra, decompositions and deep learning.", language:"Python", pushed_at:"2026-11-22T16:45:10Z", stargazers_count:1, forks_count:0, topics:["machine-learning","linear-algebra","from-scratch"]},
-      {name:"python-ai-projects", html_url:"https://github.com/iam-dev-Adarsh/python-ai-projects", description:"Applied deep learning: LSTM text generation, NEAT self-driving, CIFAR-10 CNN and NLP classification — measured, not claimed.", language:"Jupyter Notebook", pushed_at:"2026-11-21T00:24:56Z", stargazers_count:1, forks_count:0, topics:["deep-learning","tensorflow","cnn","lstm"]},
+      {name:"velox-serve", html_url:"https://github.com/iam-dev-Adarsh/velox-serve", description:"Rust inference server with a CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and a Next.js dashboard.", language:"Rust", pushed_at:"2026-12-18T00:00:00Z", stargazers_count:1, forks_count:0, topics:["inference","cuda","rust","llm"]},
+      {name:"docnest", html_url:"https://github.com/iam-dev-Adarsh/docnest", description:"Document workspace: Next.js client, Node server, Docker and a deployment path.", language:"JavaScript", pushed_at:"2026-11-21T00:24:56Z", stargazers_count:1, forks_count:0, topics:["nextjs","docker","documents"]},
       {name:"The-first-prinicple", html_url:"https://github.com/iam-dev-Adarsh/The-first-prinicple", description:"12 machine-learning algorithms implemented from first principles — derivations, runs and decision-region plots.", language:"Python", pushed_at:"2026-11-20T22:39:43Z", stargazers_count:1, forks_count:0, topics:["machine-learning","from-scratch","numpy"]}
     ]
   };
@@ -69,6 +74,7 @@
   function inferCategory(repo) {
     const text = `${repo.name} ${repo.description||""} ${(repo.topics||[]).join(" ")} ${repo.language||""}`.toLowerCase();
     const has = (...ks) => ks.some(k => text.includes(k));
+    if (has("cuda","inference","serving","tok/s","token","kv cache","quantization","kernel")) return {label:"Inference", tone:"blue"};
     if (has("cnn","vision","image","opencv","yolo","segmentation","detect")) return {label:"Computer Vision", tone:"amber"};
     if (has("nlp","text","llm","gpt","transformer","rag","chatbot","langchain","bert","token")) return {label:"NLP / LLM", tone:"blue"};
     if (has("reinforcement","q-learning","rl","agent","neat","gym")) return {label:"Reinforcement Learning", tone:"green"};
@@ -99,26 +105,11 @@
   }
 
   function renderStats(data, stamp, offline) {
-    const map = {problems:data.solved, algos:data.algos, projects:data.projects, repos:data.repos};
+    const map = {algos:data.algos, projects:data.projects, repos:data.repos};
     document.querySelectorAll(".count[data-live]").forEach(el => {
       const v = map[el.dataset.live];
       if (typeof v === "number" && v > 0) { el.dataset.to = v; countTo(el, v); }
     });
-
-    const solvedEl = $("#live-solved"); if (solvedEl) countTo(solvedEl, data.solved);
-    const diffEl = $("#live-diff");
-    if (diffEl) {
-      const total = Math.max(data.solved, 1);
-      diffEl.innerHTML = ["easy","medium","hard"].map(k => {
-        const n = (data.diff && data.diff[k]) || 0, col = k==="easy"?"#2E7D5B":k==="medium"?"#8C857E":"#6B1C2A";
-        return `<div class="live-bar"><div><span>${k}</span><b>${n}</b></div><div class="live-track"><i style="background:${col}" data-w="${Math.round(n/total*100)}"></i></div></div>`;
-      }).join("");
-      requestAnimationFrame(()=>diffEl.querySelectorAll(".live-track i").forEach(i=>i.style.width=i.dataset.w+"%"));
-    }
-    const latestEl = $("#live-latest");
-    if (latestEl && data.latest?.title) {
-      latestEl.innerHTML = `Latest solve — <b>${esc(data.latest.title)}</b> <span style="opacity:.7">(${esc(data.latest.difficulty)}, ${rel(data.latest.at)})</span>`;
-    }
 
     const feed = $("#live-feed");
     if (feed) {
@@ -205,42 +196,20 @@
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch {}
 
-  function normalize(repos, prog, fp, pp, ev) {
+  function normalize(repos, fp, ev) {
     const d = JSON.parse(JSON.stringify(FALLBACK));
     d.algoList = [];
-    if (prog?.items) {
-      const items = Object.values(prog.items);
-      if (items.length) {
-        d.solved = items.length;
-        d.diff = {easy:0,medium:0,hard:0};
-        items.forEach(v => { const k=(v.difficulty||"").toLowerCase(); if(k in d.diff) d.diff[k]++; });
-        const last = items.reduce((a,b)=> new Date(a.last_pushed_at)>new Date(b.last_pushed_at)?a:b);
-        d.latest = {title:last.title, at:last.last_pushed_at, difficulty:last.difficulty};
-        /* recent solves → auto-logged into the experiments section */
-        d.solves = items
-          .slice().sort((a,b)=> new Date(b.last_pushed_at||b.first_solved_at) - new Date(a.last_pushed_at||a.first_solved_at))
-          .slice(0, 6)
-          .map(v => ({
-            title: v.title,
-            difficulty: v.difficulty,
-            category: v.category,
-            at: v.last_pushed_at || v.first_solved_at,
-            url: v.url,
-            lines: v.lines
-          }));
-      }
-    }
     if (Array.isArray(repos)) {
       d.repos = repos.length;
-      d.repoList = repos.filter(r=>!r.fork).map(r => ({
+      /* forks without my commits are skipped; the profile and this site's repo are not projects */
+      d.repoList = repos.filter(r => (!r.fork || FORK_ALLOW.has(r.name)) && !SKIP_REPOS.has(r.name.toLowerCase())).map(r => ({
         name:r.name, html_url:r.html_url, description:r.description, language:r.language,
         pushed_at:r.pushed_at, stargazers_count:r.stargazers_count, forks_count:r.forks_count,
         topics:r.topics||[], size:r.size, fork:r.fork
       }));
-      // If topics missing (older API shape), keep empty.
     }
     if (Array.isArray(fp)) {
-      const dirs = fp.filter(x=>x.type==="dir");
+      const dirs = fp.filter(x=>x.type==="dir" && isProjectFolder(x.name));
       const n = dirs.length; if (n) d.algos = n;
       dirs.forEach(x => d.algoList.push({
         name: x.name.replace(/^\d+\.?\s*/, "").replace(/SL$/, "").replace(/_/g, " ").trim() || x.name,
@@ -250,17 +219,6 @@
         kind: "algorithm"
       }));
     }
-    if (Array.isArray(pp)) {
-      const dirs = pp.filter(x=>x.type==="dir" && /^\d/.test(x.name));
-      const n = dirs.length; if (n) d.projects = n;
-      dirs.forEach(x => d.algoList.push({
-        name: x.name.replace(/^\d+\.?\s*/, "").replace(/_/g, " ").trim() || x.name,
-        raw: x.name,
-        repo: "python-ai-projects",
-        html_url: `https://github.com/${USER}/python-ai-projects/tree/main/${x.name}`,
-        kind: "build"
-      }));
-    }
     if (Array.isArray(ev)) d.events = ev;
     return d;
   }
@@ -268,9 +226,9 @@
   function renderAlgoGrid(algoList) {
     const grid = $("#algo-grid");
     if (!grid) return;
-    const items = algoList || [];
+    const items = (algoList || []).filter(a => isProjectFolder(a.raw || a.name));
     if (!items.length) {
-      grid.innerHTML = `<div class="algo-card auto"><div class="algo-body"><h4>No folders indexed yet</h4><p>Add a numbered folder to <b>The-first-prinicple</b> or <b>python-ai-projects</b> and it appears here automatically.</p></div></div>`;
+      grid.innerHTML = `<div class="algo-card auto"><div class="algo-body"><h4>No folders indexed yet</h4><p>Add a numbered folder to <b>The-first-prinicple</b> and it appears here automatically.</p></div></div>`;
       return;
     }
     grid.innerHTML = items.map(a => {
@@ -309,95 +267,11 @@
     if (window.__bindHover) window.__bindHover(grid);
   }
 
-  /* ── training paths (auto: Deep-ML progress + insideout.sh modules) ── */
-  window.__renderTracks = function (d) {
-    const wrap = document.querySelector("#tracks"), caps = document.querySelector("#capstones");
-    const tracks = (window.CONFIG && CONFIG.learningTracks) || [];
-    if (!wrap) return;
-
-    /* auto-detect module completion from repo names/descriptions (word-safe) */
-    const repoBlob = (d.repoList || []).map(r => `${r.name} ${r.description || ""}`).join(" ").toLowerCase();
-    const algoBlob = (d.algoList || []).map(a => a.name).join(" ").toLowerCase();
-    const solveBlob = (d.solves || []).map(s => s.title || "").join(" ").toLowerCase();
-    const blob = repoBlob + " " + algoBlob + " " + solveBlob;
-    const kwHit = (blob, kws) => (kws || []).some(k => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").trim()}([^a-z]|$)`).test(blob));
-
-    wrap.innerHTML = tracks.map(t => {
-      let body = "";
-      if (t.auto === "deep-ml") {
-        const diff = d.diff || {easy: 0, medium: 0, hard: 0};
-        const target = (CONFIG && CONFIG.deepMlTarget) || 60;
-        const pct = Math.min(100, Math.round(d.solved / target * 100));
-        const path = (CONFIG.deepPath || []).map(([zone, depth, chapters]) => {
-          const chips = chapters.map(([name, concepts, kws]) => {
-            const hits = kws.filter(k => kwHit(blob, [k])).length;
-            const st = hits >= Math.max(3, Math.ceil(kws.length * .2)) ? "done" : hits > 0 ? "active" : "next";
-            return `<span class="dp-chip ${st}" title="${hits} signals matched"><i></i>${esc(name)}<b>${concepts}</b></span>`;
-          }).join("");
-          return `<div class="dp-zone"><div class="dp-zname">${esc(zone)}<em>${esc(depth)}</em></div><div class="dp-chips">${chips}</div></div>`;
-        }).join("");
-        body = `
-          <div class="track-stat"><strong>${d.solved}</strong><span>problems solved · ${diff.easy} easy · ${diff.medium} medium · ${diff.hard} hard</span></div>
-          <div class="bar"><i data-w="${pct}" style="width:${pct}%"></i></div>
-          <div class="dp-map">${path}</div>
-          <p class="track-note">The <b>Deep-Path</b> — 5 depth zones · 14 chapters · 112 concepts · 3,185 steps. Chapters light up when my repos and solves show the work; the counter syncs from <b>progress.json</b>.</p>`;
-      } else {
-        const mods = (t.modules || []).map(m => {
-          const [name, override, state, project, keywords] = m;
-          const done = kwHit(blob, keywords);
-          const pct = done ? 100 : (override || 0);
-          return `
-            <div class="mod-row ${done ? "done" : ""}">
-              <div class="mod-top"><span>${done ? "✓" : "○"} ${esc(name)}</span><b>${done ? "auto ✓" : (pct ? pct + "%" : "—")}</b></div>
-              <div class="bar"><i data-w="${pct}" style="width:${pct}%"></i></div>
-              <em>${esc(project || "")}</em>
-            </div>`;
-        }).join("");
-        body = `<div class="mod-grid">` + mods + `</div><p class="track-note">Modules mark themselves <b>✓ auto</b> when I push a matching project to GitHub. Nothing to edit by hand.</p>`;
-      }
-      return `<div class="track-card reveal">
-        <div class="track-head"><span class="mc-dot${t.auto === "deep-ml" ? "" : " alt"}"></span> ${esc(t.name)} <span class="track-state" id="${t.auto === "deep-ml" ? "track-1-state" : "track-2-state"}"></span> <a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.source)} ↗</a></div>
-        ${body}
-      </div>`;
-    }).join("");
-    if (caps) {
-      caps.innerHTML = `
-        <div class="cap-head">PROJECT PER MODULE <span>from the AI engineering curriculum — each becomes a card here automatically once its repo exists</span></div>
-        <ol class="cap-list">
-          ${((tracks.find(x => x.modules) || {}).modules || []).map(m => `<li><b>${esc(m[0])}:</b> ${esc(m[3] || "")}</li>`).join("")}
-        </ol>
-        <p class="cap-note">When all 11 modules show ✓ and the projects are pushed, the site stops calling me "in training" automatically.</p>`;
-    }
-    if (window.__bindHover) window.__bindHover(wrap);
-  };
-
-  /* ── auto-log: recent Deep-ML solves injected into the experiments section ── */
-  function renderAutoLog(d) {
-    const host = document.querySelector("#exp-list");
-    if (!host || !d.solves || !d.solves.length) return;
-    const old = host.querySelectorAll(".exp-item.auto");
-    old.forEach(n => n.remove());
-    const fmt = iso => { const x = new Date(iso); return isNaN(x) ? "" : x.toISOString().slice(0, 10); };
-    const rows = d.solves.map(s => `
-      <article class="exp-item auto reveal">
-        <div class="exp-date">${fmt(s.at)}<span class="auto-badge">AUTO</span></div>
-        <div class="exp-body">
-          <h3>${esc(s.title)}</h3>
-          <p class="exp-q"><b>Logged from progress.json.</b> ${esc(s.category || "")} · ${esc(s.difficulty || "")}${s.lines ? ` · ${s.lines} lines` : ""} · solved and pushed — no manual entry needed.</p>
-          <a href="${esc(s.url || "https://www.deep-ml.com")}" target="_blank" rel="noopener">see the problem ↗</a>
-        </div>
-      </article>`).join("");
-    host.insertAdjacentHTML("afterbegin", rows);
-    if (window.__bindHover) window.__bindHover(host);
-  }
-
   function renderAll(d, at, offline) {
     window.__lastData = d;
     renderStats(d, at, offline);
     renderRepoGrid(d.repoList, offline);
     renderAlgoGrid(d.algoList);
-    renderAutoLog(d);
-    if (window.__renderTracks) window.__renderTracks(d);
     if (window.__renderStage) window.__renderStage(d);
     if (window.__renderExhibit) window.__renderExhibit(d);
   }
@@ -405,36 +279,33 @@
   if (cached?.data) renderAll(cached.data, cached.at, true);
 
   async function load() {
-    const [progR, reposR, fpR, ppR, evR] = await Promise.allSettled([
-      getJSON(PROGRESS),
+    const [reposR, fpR, evR] = await Promise.allSettled([
       getJSON(`${API}/users/${USER}/repos?per_page=100&sort=pushed`),
       getJSON(`${API}/repos/${USER}/The-first-prinicple/contents`),
-      getJSON(`${API}/repos/${USER}/python-ai-projects/contents`),
       getJSON(`${API}/users/${USER}/events/public?per_page=15`)
     ]);
     const val = r => r.status==="fulfilled" ? r.value : null;
-    const d = normalize(val(reposR), val(progR), val(fpR), val(ppR), val(evR));
+    const d = normalize(val(reposR), val(fpR), val(evR));
 
-    /* ── capstone/work-sprint repos: index their folders too, so a single
-       repo like `ai-engineering-capstones` with project subfolders is
-       auto-indexed and auto-completes modules by folder name ── */
+    /* index the folders of project repos too, so a single repo with
+       project subfolders is auto-indexed by folder name */
     const workRepos = (d.repoList || []).filter(r => /capstone|insideout|sprint|projects?-20/i.test(r.name));
     if (workRepos.length) {
       const results = await Promise.allSettled(workRepos.map(r => getJSON(`${API}/repos/${USER}/${r.name}/contents`)));
       results.forEach((res, i) => {
         if (res.status !== "fulfilled" || !Array.isArray(res.value)) return;
-        res.value.filter(x => x.type === "dir").forEach(x => {
+        res.value.filter(x => x.type === "dir" && isProjectFolder(x.name)).forEach(x => {
           d.algoList.push({
             name: x.name.replace(/^\d+[.\-_ ]?\s*/, "").replace(/[_-]+/g, " ").trim() || x.name,
             raw: x.name,
             repo: workRepos[i].name,
             html_url: `https://github.com/${USER}/${workRepos[i].name}/tree/main/${x.name}`,
-            kind: /capstone/i.test(workRepos[i].name) ? "capstone" : "build"
+            kind: "build"
           });
         });
       });
     }
-    const live = [progR,reposR,fpR,ppR].some(r=>r.status==="fulfilled");
+    const live = [reposR,fpR].some(r=>r.status==="fulfilled");
     /* if every fetch failed but we have a cached paint, keep it —
        a rate-limited moment must never empty the evidence wall */
     if (!live && cached?.data) return;

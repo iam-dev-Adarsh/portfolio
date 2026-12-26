@@ -3,28 +3,28 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Adarsh Singh — AI/ML Engineer | Machine Learning from First Principles</title>
-<meta name="description" content="Adarsh Singh — AI & machine learning engineer building models from first principles: derivations, hand-written implementations and measured results."/>
+<title>Adarsh Singh — AI Infrastructure &amp; Inference Engineer</title>
+<meta name="description" content="Adarsh Singh — early-career AI infrastructure and inference engineer. I make LLMs run faster on the GPU you already own: a Rust inference server with a CUDA-graph speculative decoder, measured on a 4 GB laptop GPU."/>
 <meta name="author" content="Adarsh Singh"/>
 <meta name="theme-color" content="#F2F0EB"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Adarsh Singh"/>
-<meta property="og:title" content="Adarsh Singh — I don't use black boxes. I open them."/>
-<meta property="og:description" content="AI/ML engineering from first principles: 30 Deep-ML problems, 13 algorithms from scratch, deep-learning projects with measured results."/>
+<meta property="og:title" content="Adarsh Singh — I make LLMs run faster on the GPU you already own."/>
+<meta property="og:description" content="Inference engineering with measured results: a Rust server with a CUDA-graph speculative decoder, 25.61 tok/s on a 4 GB laptop GPU, greedy parity 20/20."/>
 <meta property="og:image" content="assets/og.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:url" content="https://iam-dev-Adarsh.github.io/portfolio/"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Adarsh Singh — I don't use black boxes. I open them."/>
-<meta name="twitter:description" content="AI/ML engineering from first principles."/>
+<meta name="twitter:title" content="Adarsh Singh — I make LLMs run faster on the GPU you already own."/>
+<meta name="twitter:description" content="AI infrastructure and inference engineering, measured on a 4 GB laptop GPU."/>
 <meta name="twitter:image" content="assets/og.png"/>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Adarsh Singh","alternateName":"iam-dev-Adarsh","url":"https://github.com/iam-dev-Adarsh","email":"mailto:iamvoid03@gmail.com","jobTitle":"AI/ML Engineer (in training)","description":"Builds machine learning from first principles: derivations, hand-written implementations and measured results. Training on the Deep-ML deep dive and a structured AI engineering curriculum.","knowsAbout":["Machine Learning","Deep Learning","Neural Networks","Python","Linear Algebra","TensorFlow","Computer Vision","Natural Language Processing","Reinforcement Learning"],"sameAs":["https://github.com/iam-dev-Adarsh","https://iam-dev-Adarsh.github.io/deep-ml/"],"knowsLanguage":["en"],"seeking":"Internships and collaborations in AI/ML engineering"}
+{"@context":"https://schema.org","@type":"Person","name":"Adarsh Singh","alternateName":"iam-dev-Adarsh","url":"https://github.com/iam-dev-Adarsh","email":"mailto:iamvoid03@gmail.com","jobTitle":"AI Infrastructure / Inference Engineer","description":"Early-career AI infrastructure and inference engineer. Builds LLM serving systems and measures them on consumer GPUs: a Rust inference server with a CUDA-graph speculative draft decoder, an OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.","knowsAbout":["LLM Inference","Speculative Decoding","Rust","CUDA","KV Cache","Quantization","Machine Learning","Deep Learning","Python","TensorFlow","Computer Vision","Natural Language Processing"],"sameAs":["https://github.com/iam-dev-Adarsh","https://github.com/iam-dev-Adarsh/velox-serve"],"knowsLanguage":["en"],"seeking":"Remote early-career roles in AI infrastructure and inference engineering"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Adarsh Singh — Portfolio","url":"https://iam-dev-Adarsh.github.io/portfolio/","description":"AI/ML portfolio: projects, write-ups, live demos and experiments log.","author":{"@type":"Person","name":"Adarsh Singh"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"Adarsh Singh — Portfolio","url":"https://iam-dev-Adarsh.github.io/portfolio/","description":"Inference engineering portfolio: measured serving work, open-source contributions, live demos and an experiment log.","author":{"@type":"Person","name":"Adarsh Singh"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,6 @@
 <nav class="pillnav" aria-label="Exhibition navigation">
   <a href="#hero" data-go="hero">Home <span>→</span></a>
   <a href="#works" data-go="works">Works <span>→</span></a>
-  <a href="#path" data-go="path">Path <span>→</span></a>
   <a href="#tools" data-go="tools">Tools <span>→</span></a>
   <a href="#numbers" data-go="numbers">Numbers <span>→</span></a>
   <a href="#lab" data-go="lab">Log <span>→</span></a>
@@ -67,9 +66,9 @@
     <div class="cover-inner">
       <div class="kicker">FIG. 0.0 — THE EXHIBITION</div>
       <h1 class="mega">Adarsh<em>.Singh</em></h1>
-      <p class="say">AI/ML engineer in training. I rebuild machine learning from the ground up — and this is an exhibition of my work :)</p>
+      <p class="say">I make LLMs run faster on the GPU you already own. This is an exhibition of the measurements.</p>
     </div>
-    <div class="hint">Exhibition this way <b>→</b></div>
+    <a class="hint" href="#works" data-go="works">Exhibition this way <b>→</b></a>
   </section>
 
   <!-- 2 · thesis -->
@@ -80,7 +79,7 @@
     <div class="thesis-inner">
       <div class="kicker">FIG. 1.0 — THE THESIS</div>
       <h2 class="mega">I don't use<br>black boxes.<br>I open <em>them.</em></h2>
-      <p class="say">The linear algebra, the gradients, the algorithms — rebuilt by hand while training on two paths: the Deep-ML deep dive and a structured AI engineering curriculum.</p>
+      <p class="say">The linear algebra, the gradients, the kernels — rebuilt by hand, then measured on the hardware I actually own. Tokens per second is the only review that counts.</p>
       <div class="cta">
         <a class="go" href="#works" data-go="works">See the work →</a>
         <a class="go ghost" href="https://github.com/iam-dev-Adarsh" target="_blank" rel="noopener">GitHub ↗</a>
@@ -94,37 +93,12 @@
     <div class="work-head">
       <div class="kicker">FIG. 2.0 — THE WORK</div>
     </div>
+    <!-- LIVE DEMO SLOT — velox-serve. The public demo URL is not ready yet.
+         When it is, add it here and nothing else:
+         <a class="go" href="LIVE_DEMO_URL_HERE" target="_blank" rel="noopener">Open the live demo ↗</a>
+         Do not invent a URL. -->
     <div class="work-row" id="work-row"></div>
     <div class="auto-note" id="auto-note">Repositories index themselves live from GitHub — new work appears in this walk automatically.</div>
-  </section>
-
-  <!-- 3.5 · the path -->
-  <section class="panel p-path" id="path">
-    <div class="sh circle" style="width:150px;height:150px;background:rgba(45,127,249,.5);top:-40px;left:34%"></div>
-    <div class="sh pill" style="width:160px;height:34px;background:rgba(229,41,127,.45);bottom:9%;left:46%;transform:rotate(-8deg)"></div>
-    <div class="path-intro">
-      <div class="kicker light">FIG. 2.5 — THE PATH</div>
-      <h2>The training <em>is</em> the product.</h2>
-      <p class="path-sub">Two paths run in parallel — and both are alive. The Deep-ML deep dive rebuilds the math; the AI engineering curriculum builds the systems on top. Both read my GitHub and repaint this wall.</p>
-    </div>
-    <div class="path-row">
-      <div class="plate">
-        <div class="kicker">THE DEEP PATH · DEEP-ML</div>
-        <b class="plate-big"><span class="count" data-live="problems">30</span> solved</b>
-        <div class="diff-wrap" id="live-diff"></div>
-        <div class="dp-map" id="dp-map"></div>
-        <p class="plate-note">The <b>Deep-Path</b> — 5 depth zones · 14 chapters · 112 concepts · 3,185 steps. Chapters light up when my repos and solves show the work.</p>
-        <a class="plink" href="https://iam-dev-Adarsh.github.io/deep-ml/" target="_blank" rel="noopener">See the full depth map ↗</a>
-      </div>
-      <div class="plate">
-        <div class="kicker">THE CURRICULUM · 11 MODULES</div>
-        <b class="plate-big" id="cur-pct">—</b>
-        <span class="plate-cap">of the curriculum · auto-tracked</span>
-        <div class="mod-list" id="mod-list"></div>
-        <p class="plate-note">Modules mark themselves <b>✓ auto</b> when a matching project appears on GitHub. The % moves with the work — nothing to edit by hand.</p>
-        <a class="plink" href="https://github.com/iam-dev-Adarsh" target="_blank" rel="noopener">The GitHub they read ↗</a>
-      </div>
-    </div>
   </section>
 
   <!-- 3.75 · the toolkit -->
@@ -134,7 +108,7 @@
     <div class="tools-head">
       <div class="kicker">FIG. 2.75 — THE TOOLKIT</div>
       <h2>Tools, <em>with receipts.</em></h2>
-      <p class="path-sub">Filled cards have done real work. Outlined cards are what the two paths deliver next — each named by the module that gets it here. I don't claim them yet; the wall updates when the work does.</p>
+      <p class="path-sub">Every card here has done real work. If I have not shipped with it and measured it, it does not get a card.</p>
     </div>
     <div class="tool-strip">
       <div class="tool-group">
@@ -149,23 +123,16 @@
         <div class="tool-card"><b>OpenCV</b><span>image pipelines behind the classifier's top-3 predictions</span></div>
       </div>
       <div class="tool-group">
+        <div class="kicker">INFERENCE &amp; SERVING</div>
+        <div class="tool-card"><b>Rust · CUDA</b><span>velox-serve: a CUDA-graph speculative draft decoder — 25.61 tok/s on a 4 GB RTX 3050 Ti</span></div>
+        <div class="tool-card"><b>GGUF · quantized models</b><span>Qwen2.5-3B-Instruct Q4_K_M served from 1.94 GB of VRAM</span></div>
+        <div class="tool-card"><b>Next.js · TypeScript</b><span>the dashboard on top of the server, with per-tenant auth and rate limits</span></div>
+      </div>
+      <div class="tool-group">
         <div class="kicker">ENGINEERING</div>
         <div class="tool-card"><b>Git · GitHub</b><span>every wall on this page reads from it — automatically</span></div>
         <div class="tool-card"><b>GitHub Actions</b><span>this exhibition builds and deploys itself through it</span></div>
         <div class="tool-card"><b>HTML · CSS · JavaScript</b><span>this exhibition — hand-built, no framework</span></div>
-      </div>
-      <div class="tool-group bench">
-        <div class="kicker">ON THE BENCH — COMING VIA THE TWO PATHS</div>
-        <div class="tool-card bench"><b>pandas · SQL</b><span>Deep-Path · the trench: joins, windows, retention</span></div>
-        <div class="tool-card bench"><b>PyTorch</b><span>Module 04: a small GPT on Shakespeare</span></div>
-        <div class="tool-card bench"><b>Hugging Face · LoRA / PEFT</b><span>Module 05: fine-tuning with LoRA</span></div>
-        <div class="tool-card bench"><b>vLLM · serving</b><span>Module 06: a serving benchmark on my laptop</span></div>
-        <div class="tool-card bench"><b>local LLM pipelines</b><span>Module 07: a support desk on a local model</span></div>
-        <div class="tool-card bench"><b>eval pipelines</b><span>Module 08: an evaluation report on two local models</span></div>
-        <div class="tool-card bench"><b>vector search · RAG</b><span>Module 09: search over my own notes</span></div>
-        <div class="tool-card bench"><b>agent frameworks</b><span>Module 10: a database agent with traces</span></div>
-        <div class="tool-card bench"><b>FastAPI · Docker</b><span>Module 11 + toolkit: a model service, repo to container</span></div>
-        <div class="tool-card bench"><b>CUDA · Triton</b><span>Deep-Path · the abyss: GPU programming</span></div>
       </div>
     </div>
   </section>
@@ -175,10 +142,10 @@
     <div class="sh circle" style="width:170px;height:170px;background:rgba(255,210,51,.25);top:-50px;left:42%"></div>
     <div class="sh pill" style="width:140px;height:30px;background:rgba(255,233,168,.5);bottom:12%;left:8%;transform:rotate(10deg)"></div>
     <div class="nums-head"><div class="kicker light">FIG. 3.0 — THE NUMBERS</div></div>
-    <div class="num n1"><b><span class="count" data-live="problems">30</span></b><span>Deep-ML<br>problems solved</span></div>
-    <div class="num n2"><b><span class="count" data-live="algos">12</span>+</b><span>algorithms<br>from scratch</span></div>
-    <div class="num n3"><b><span class="count" data-live="projects">4</span></b><span>deep-learning<br>builds</span></div>
-    <div class="num n4"><b><span class="count" data-live="repos">4</span></b><span>public<br>repos</span></div>
+    <div class="num n1"><b>25.61</b><span>tokens / second<br>speculative decode</span></div>
+    <div class="num n2"><b>+10.7%</b><span>throughput<br>vs plain decoding</span></div>
+    <div class="num n3"><b>20/20</b><span>greedy outputs<br>identical to plain</span></div>
+    <div class="num n4"><b>16/16</b><span>concurrent requests<br>coherent on 4 GB</span></div>
   </section>
 
   <!-- 4.5 · the lab notes -->
@@ -188,7 +155,7 @@
     <div class="lab-head">
       <div class="kicker">FIG. 3.5 — THE LAB NOTES</div>
       <h2>Good or bad, <em>it stays in the log.</em></h2>
-      <p class="path-sub">Question · attempt · result. New Deep-ML solves write themselves in at the top — nothing deleted, nothing prettied.</p>
+      <p class="path-sub">Question · attempt · result. Every run is written down — nothing deleted, nothing prettied.</p>
     </div>
     <div class="log-strip" id="exp-list"></div>
   </section>
@@ -204,8 +171,8 @@
       <div class="me-cols">
         <div class="me-col"><h4>Who this</h4><p>Hello, this is Adarsh Singh. B.Tech in Electronics &amp; Communication at AKTU — graduating 2026.</p></div>
         <div class="me-col"><h4>What purpose</h4><p>I don't use black boxes, I open them. Every model I build, I understand — that's the whole point.</p></div>
-        <div class="me-col"><h4>How good</h4><p>In training — and honest about it. 30 Deep-ML problems, 12+ algorithms from scratch, one score: 80 and climbing.</p></div>
-        <div class="me-col"><h4>Where</h4><p>Remote-first · India · open to internships &amp; junior AI engineering roles worldwide.</p></div>
+        <div class="me-col"><h4>How good</h4><p>Measured, not claimed. velox-serve: 25.61 tok/s speculative vs 23.14 plain on a 4 GB RTX 3050 Ti (+10.7%), greedy parity 20/20, 16/16 concurrent requests coherent.</p></div>
+        <div class="me-col"><h4>Where</h4><p>Remote-first · India · open to remote early-career AI infrastructure and inference roles.</p></div>
       </div>
     </div>
   </section>

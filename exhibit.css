@@ -56,7 +56,8 @@ body{
 .p-cover{width:100vw;min-width:920px;background:var(--canvas)}
 .cover-inner{position:absolute;top:12%;left:58px}
 .cover-inner .mega{font-size:clamp(3.4rem,7vw,5.6rem);margin:1.1rem 0 1.4rem}
-.p-cover .hint{position:absolute;right:56px;bottom:44px;font-family:'Fraunces',serif;font-style:italic;font-size:1.35rem;color:var(--ink);display:flex;align-items:center;gap:.8rem}
+.p-cover .hint{position:absolute;right:56px;bottom:44px;z-index:8;display:inline-flex;align-items:center;gap:.8rem;padding:.85rem 1.5rem;border:2.5px solid var(--ink);border-radius:999px;background:var(--cream);box-shadow:6px 6px 0 rgba(23,20,27,.9);font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:var(--ink);text-decoration:none;cursor:pointer;transition:.18s}
+.p-cover .hint:hover,.p-cover .hint:focus-visible{background:var(--yellow);transform:translateY(-2px)}
 .p-cover .hint b{font-family:'Archivo';font-weight:900}
 
 /* ── panel 2 · thesis ── */
@@ -250,6 +251,11 @@ body{
 .robot.leaving .smile{position:absolute;width:22px;height:11px;border:3.5px solid var(--ink);border-top:none;border-radius:0 0 16px 16px;left:50%;bottom:8px;transform:translateX(-50%);box-sizing:border-box}
 .robot.leaving .arm-r{animation:wave 1.4s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-118deg)}to{transform:rotate(-152deg)}}
+
+/* tablet widths: the cover panel is wider than the screen, so pin the button to the left edge */
+@media (min-width:761px) and (max-width:919px){
+  .p-cover .hint{right:auto;left:58px}
+}
 
 @media (max-width:760px){
   body{overflow-y:auto;overflow-x:hidden}
