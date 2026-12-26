@@ -53,8 +53,8 @@
   p.edu-line b{color:var(--ink)}
 
   /* ── numbers ── */
-  .stats{display:flex;gap:20px;margin:7px 0 2px;flex-wrap:wrap}
-  .stats div{border-left:2px solid var(--gold);padding-left:10px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:7px 0 2px;}
+  .stats div{border-left:2px solid var(--gold);padding-left:10px;word-break:break-word;}
   .stats strong{font-family:var(--serif);font-size:14pt;line-height:1;display:block}
   .stats small{font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
@@ -152,7 +152,7 @@
 <section>
   <h2><span>01</span> Skills &amp; Stack / Featured Projects</h2>
   <div style="margin-bottom:10px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 26px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px">
       <div class="sk">
         <h3>LLM Inference &amp; Serving</h3>
         <p class="skillline"><b>LLM inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
@@ -171,7 +171,7 @@
       </div>
     </div>
     <div class="proj-grid">
-      <div class="proj">
+      <div class="proj" style="grid-column:1 / -1">
         <div class="proj-head">
           <h3><a href="https://github.com/iam-dev-Adarsh/velox-serve">velox-serve</a> <i>· inference server</i></h3>
           <span class="tag">LLM · Serving</span>
@@ -202,7 +202,7 @@
         </ul>
         <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
       </div>
-      <div class="proj">
+      <div class="proj" style="grid-column:1 / -1">
         <div class="proj-head">
           <h3>Upstream contributions</h3>
           <span class="tag">Upstream work</span>
