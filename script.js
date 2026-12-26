@@ -65,7 +65,17 @@ const CONFIG = {
   socials: [
     ["GitHub ↗", "https://github.com/iam-dev-Adarsh"],
     ["Email ↗", "mailto:iamvoid03@gmail.com"]
-  ]
+  ],
+
+  /* one-line now — update this weekly; renders below the hero line */
+  now: "Now: deploying velox-serve to a live GPU demo. Next: load tests and launch."
 };
 /* ═══════════════════ END CONFIG ═══════════════════ */
+
+/* render the now line from CONFIG */
+(function(){
+  var el = document.getElementById('now-line');
+  if(el && window.CONFIG && window.CONFIG.now) el.textContent = window.CONFIG.now;
+})();
+
 window.CONFIG = CONFIG;
