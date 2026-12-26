@@ -44,6 +44,14 @@
   <a href="#contact" data-go="contact">Contact <span>→</span></a>
 </nav>
 
+<style>
+  @media (max-width:760px){
+    .pillnav a{font-size:.6rem;padding:.28rem .5rem;gap:.3rem}
+    .pillnav{width:auto;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:8px 10px;background:rgba(242,240,235,.94);border:none;border-bottom:2px solid var(--ink);border-radius:0;box-shadow:none}
+    .pillnav::-webkit-scrollbar{display:none}
+  }
+</style>
+
 <main class="exhibit" id="exhibit">
 
   <!-- 1 · cover -->
@@ -127,6 +135,12 @@
         <div class="tool-card"><b>SQL</b><span>bounded SQLite agent over a fixed schema, checked with pytest</span></div>
         <div class="tool-card"><b>AI red teaming</b><span>MCP tool-poisoning scan; gateway auth, rate limits, audit log, tool integrity; prompt-injection surface review</span></div>
       </div>
+      <div class="tool-group">
+        <div class="kicker">AI / ML</div>
+        <div class="tool-card"><b>LLM inference</b><span>Speculative decoding, KV cache paging, continuous batching, quantization.</span></div>
+        <div class="tool-card"><b>Model training</b><span>GPT from scratch, LoRA fine-tuning.</span></div>
+        <div class="tool-card"><b>Retrieval and agents</b><span>Hybrid RAG search, bounded SQLite agent, MCP tools.</span></div>
+      </div>
     </div>
   </section>
 
@@ -158,12 +172,40 @@
     <div class="sh circle c1" style="width:110px;height:110px;background:#FFD233;top:9%;right:80px"></div>
     <div class="sh pill" style="width:150px;height:30px;background:#E5297F;bottom:10%;right:130px;transform:rotate(10deg)"></div>
     <div class="sh circle" style="width:56px;height:56px;background:#2D7FF9;bottom:18%;right:300px"></div>
+
+    <style>
+      @media (max-width:760px){
+        .p-cover .sh.c1{top:52%!important}
+      }
+    </style>
     <div class="me-inner">
       <div class="kicker">FIG. 4.0 — THE HUMAN</div>
       <h2 class="mega">Adarsh Singh is<br>a <em>problem solver.</em></h2>
       <div class="me-cols">
-        <div class="me-col"><h4>Who this</h4><p>Hello, this is Adarsh Singh. B.Tech in Electronics &amp; Communication at AKTU — graduating 2026.</p></div>
+        <div class="me-col"><h4>What this</h4><p>Hello, this is Adarsh Singh. B.Tech in Electronics &amp; Communication at AKTU — graduating 2026.</p></div>
         <div class="me-col"><h4>Where</h4><p>Remote-first · India · open to remote early-career AI infrastructure and inference roles.</p></div>
+        <div class="me-col"><h4>How I work</h4><p id="how-i-work-mini">Tests that fail when the fix is reverted. Exact greedy parity checks (20/20). Measured numbers on real hardware, with the limits written down. Every claim linked to a commit, PR or run.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b · maintainers + how I work — rendered from resume.html wording -->
+  <section class="panel p-me" id="maintainers">
+    <div class="sh ring" style="width:180px;height:180px;border-color:rgba(23,20,27,.25);bottom:-50px;right:18%"></div>
+    <div class="me-inner">
+      <div class="kicker">FIG. 5.5 — THE RECEIPTS</div>
+      <h2 class="mega">What <em>maintainers said.</em></h2>
+      <div class="me-cols" id="maintainers-list"></div>
+    </div>
+  </section>
+
+  <section class="panel p-me" id="how-i-work">
+    <div class="sh ring" style="width:150px;height:150px;border-color:rgba(23,20,27,.22);bottom:-30px;left:38%"></div>
+    <div class="me-inner">
+      <div class="kicker">FIG. 5.6 — HOW I WORK</div>
+      <h2 class="mega">Tests that <em>fail when<br>the fix is gone.</em></h2>
+      <div class="me-cols">
+        <div class="me-col"><h4 id="how-i-work-text"><h4></div>
       </div>
     </div>
   </section>

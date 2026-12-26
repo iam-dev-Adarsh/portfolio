@@ -23,11 +23,11 @@ const CONFIG = {
     {
       label: "From Scratch",
       title: "The First Principle — ML From Scratch",
-      desc: "13 algorithms rebuilt without library shortcuts — gradient descent, linear/logistic/softmax regression, KNN, trees, forests, SVM, XGBoost, k-means, naive Bayes, Q-learning and PCA. Each with a derivation, a runnable script and a captured run.",
+      desc: "{{ALGO_COUNT}} algorithms rebuilt without library shortcuts — gradient descent, linear/logistic/softmax regression, KNN, trees, forests, SVM, XGBoost, k-means, naive Bayes, Q-learning and PCA. Each with a derivation, a runnable script and a captured run.",
       tags: ["NumPy", "Classical ML", "From Scratch"],
       repo: "The-first-prinicple",
       link: "https://github.com/iam-dev-Adarsh/The-first-prinicple",
-      metric: "13 algos"
+      metric: "{{ALGO_COUNT}} algos"
     },
     {
       label: "AI Engineering",
@@ -70,7 +70,50 @@ const CONFIG = {
   /* one-line now — update this weekly; renders below the hero line */
   now: "Now: deploying velox-serve to a live GPU demo. Next: load tests and launch."
 };
+
+  /* live algo count from The-first-prinicple — count top-level folders whose name starts with a digit */
+  function algoCountFromGitHub() {
+    var n = 17; /* fallback */
+    try {
+      var resp = fetch("https://api.github.com/repos/iam-dev-Adarsh/The-first-prinicple/contents/", {
+        headers: { "Accept": "application/vnd.github+json", "User-Agent": "adarsh-portfolio" }
+      });
+      if (!resp || !resp.ok) return n;
+      return resp.json().then(function(items) {
+        if (!items || !Array.isArray(items)) return n;
+        var k = 0;
+        for (var i = 0; i < items.length; i++) {
+          var nm = items[i].name || "";
+          if (nm.length > 0 && "0123456789".indexOf(nm.charAt(0)) !== -1) k++;
+        }
+        return k;
+      });
+    } catch (e) { return n; }
+  }
+
 /* ═══════════════════ END CONFIG ═══════════════════ */
+
+  /* resolve live {{ALGO_COUNT}} placeholders before rendering */
+  function resolveAlgoPlaceholders() {
+    var txt = document.body ? document.body.innerHTML : null;
+    /* the config values are not yet on the DOM; patch them on CONFIG and on the strings */
+    var set = function(obj, path, val) {
+      var parts = path.split('.'), cur = obj;
+      for (var i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+      cur[parts[parts.length - 1]] = val;
+    };
+    algoCountFromGitHub().then(function(k) {
+      set(window, 'CONFIG.projects[1].desc', window.CONFIG.projects[1].desc.replace(/\{\{ALGO_COUNT\}\}/g, k));
+      set(window, 'CONFIG.projects[1].metric', window.CONFIG.projects[1].metric.replace(/\{\{ALGO_COUNT\}\}/g, k));
+      window.dispatchEvent(new CustomEvent('configchanged'));
+    });
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    resolveAlgoPlaceholders();
+  } else {
+    document.addEventListener('DOMContentLoaded', resolveAlgoPlaceholders, { once: true });
+  }
+
 window.CONFIG = CONFIG;
 
 /* render the now line from CONFIG */
