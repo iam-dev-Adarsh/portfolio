@@ -63,8 +63,9 @@
   .sk h3{font-size:8.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
   .sk h3 i{font-style:normal;color:var(--gold)}
 
-  /* ── featured projects ── */
-  .proj{margin-bottom:8px;padding:7px 11px;background:#fff;border:1px solid var(--line);
+  /* ── featured projects grid ── */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .proj{margin-bottom:0;padding:7px 11px;background:#fff;border:1px solid var(--line);
     border-left:3px solid var(--gold);border-radius:6px}
   .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .proj h3{font-size:10.2pt;font-weight:700}
@@ -108,7 +109,7 @@
     header{flex-direction:column;align-items:flex-start;gap:10px}
     .contact{text-align:left}
     .name{font-size:26pt}
-    .skills,.two{grid-template-columns:1fr}
+    .skills,.two,.proj-grid{grid-template-columns:1fr}
     .stats{flex-wrap:wrap;gap:12px}
     .proj-head{flex-direction:column;gap:4px}
   }
@@ -149,71 +150,69 @@
 </section>
 
 <section>
-  <h2><span>01</span> Skills &amp; Stack</h2>
-  <div class="skills">
-    <div class="sk">
-      <h3>LLM Inference &amp; Serving</h3>
-      <p class="skillline"><b>LLM inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
+  <h2><span>01</span> Skills &amp; Stack / Featured Projects</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px 26px">
+      <div class="sk">
+        <h3>LLM Inference &amp; Serving</h3>
+        <p class="skillline"><b>LLM inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
+      </div>
+      <div class="sk">
+        <h3>Languages</h3>
+        <p class="skillline"><b>Languages:</b> Rust (velox-serve engine and server), CUDA C (graph capture, benchmark harness), Python (ML from scratch, GPT and LoRA builds), Go (mcpx scanner work), SQL (bounded SQLite agent over a fixed schema).</p>
+      </div>
+      <div class="sk">
+        <h3>AI red teaming</h3>
+        <p class="skillline"><b>AI red teaming:</b> MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity pinning. Prompt-injection surface review.</p>
+      </div>
+      <div class="sk">
+        <h3>Tools</h3>
+        <p class="skillline"><b>Tools:</b> Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest.</p>
+      </div>
     </div>
-    <div class="sk">
-      <h3>Languages</h3>
-      <p class="skillline"><b>Languages:</b> Rust (velox-serve engine and server), CUDA C (graph capture, benchmark harness), Python (ML from scratch, GPT and LoRA builds), Go (mcpx scanner work), SQL (bounded SQLite agent over a fixed schema).</p>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-head">
+          <h3><a href="https://github.com/iam-dev-Adarsh/velox-serve">velox-serve</a> <i>· inference server</i></h3>
+          <span class="tag">LLM · Serving</span>
+        </div>
+        <ul>
+          <li><b>Rust inference server</b> with a CUDA-graph speculative draft decoder, an OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard; stack <b>Rust, CUDA, Qwen2.5-3B on 4 GB</b>.</li>
+          <li>Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card.</li>
+        </ul>
+        <div class="stackline">RUST · CUDA · CUDA GRAPHS · SPECULATIVE DECODING · GGUF Q4_K_M · OPENAI-COMPATIBLE API · NEXT.JS</div>
+      </div>
+      <div class="proj">
+        <div class="proj-head">
+          <h3><a href="https://github.com/iam-dev-Adarsh/The-first-prinicple">The First Principle</a> <i>· ML from scratch</i></h3>
+          <span class="tag">Foundations</span>
+        </div>
+        <ul>
+          <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
+        </ul>
+        <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
+      </div>
+      <div class="proj">
+        <div class="proj-head">
+          <h3><a href="https://github.com/iam-dev-Adarsh/ai-engineering-capstones">AI Engineering Projects</a> <i>· from scratch</i></h3>
+          <span class="tag">Foundations</span>
+        </div>
+        <ul>
+          <li>GPT from scratch; LoRA fine-tuning; a FastAPI model gateway; hybrid RAG search; a bounded SQLite agent — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
+        </ul>
+        <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
+      </div>
+      <div class="proj">
+        <div class="proj-head">
+          <h3>Upstream contributions</h3>
+          <span class="tag">Upstream work</span>
+        </div>
+        <ul>
+          <li><b>mcpx</b> — one merged pull request (riff), one open. <b>Rust-GPU / VulkanShaderExamples</b> — pull request open. <b>Meshery</b> — pull request open.</li>
+        </ul>
+        <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
+      </div>
     </div>
-    <div class="sk">
-      <h3>AI red teaming</h3>
-      <p class="skillline"><b>AI red teaming:</b> MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity pinning. Prompt-injection surface review.</p>
-    </div>
-    <div class="sk">
-      <h3>Tools</h3>
-      <p class="tools-line"><b>Tools:</b> Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest.</p>
-    </div>
-
-<section>
-  <h2><span>02</span> Featured Projects</h2>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/iam-dev-Adarsh/velox-serve">velox-serve</a> <i>· inference server</i></h3>
-      <span class="tag">LLM · Serving</span>
-    </div>
-    <ul>
-      <li><b>Rust inference server</b> with a CUDA-graph speculative draft decoder, an OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard; stack <b>Rust, CUDA, Qwen2.5-3B on 4 GB</b>.</li>
-      <li>Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card.</li>
-    </ul>
-    <div class="stackline">RUST · CUDA · CUDA GRAPHS · SPECULATIVE DECODING · GGUF Q4_K_M · OPENAI-COMPATIBLE API · NEXT.JS</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/iam-dev-Adarsh/The-first-prinicple">The First Principle</a> <i>· ML from scratch</i></h3>
-      <span class="tag">Foundations</span>
-    </div>
-    <ul>
-      <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
-    </ul>
-    <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/iam-dev-Adarsh/ai-engineering-capstones">AI Engineering Projects</a> <i>· from scratch</i></h3>
-      <span class="tag">Foundations</span>
-    </div>
-    <ul>
-      <li>GPT from scratch; LoRA fine-tuning; a FastAPI model gateway; hybrid RAG search; a bounded SQLite agent — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
-    </ul>
-    <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3>Upstream contributions</h3>
-      <span class="tag">Upstream work</span>
-    </div>
-    <ul>
-      <li><b>mcpx</b> — one merged pull request (riff), one open. <b>Rust-GPU / VulkanShaderExamples</b> — pull request open. <b>Meshery</b> — pull request open.</li>
-    </ul>
-    <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
   </div>
 </section>
 <footer>
