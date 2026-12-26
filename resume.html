@@ -128,7 +128,6 @@
     <a href="mailto:iamvoid03@gmail.com">iamvoid03@gmail.com</a><br>
     <a href="https://github.com/iam-dev-Adarsh">github.com/iam-dev-Adarsh</a><br>
     <a href="https://iam-dev-Adarsh.github.io/portfolio">iam-dev-Adarsh.github.io/portfolio</a><br>
-    <a href="https://wa.me/919439440544"><svg viewBox="0 0 24 24" width="11" height="11" style="vertical-align:-1px;margin-right:3px" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>+91 94394 40544 · WhatsApp</a><br>
     India · UTC+5:30 · open to remote (EU / US overlap)
   </div>
 </header>
@@ -165,26 +164,30 @@
       latency and throughput measurement, VRAM budgeting.</p>
     </div>
     <div class="sk">
-      <h3>Systems Languages</h3>
-      <p><b>Rust</b> (server, decoder loop, benchmarking harness), <b>CUDA</b> (graph capture, kernel profiling),
-      <b>TypeScript / Next.js</b> (dashboard), <b>Python</b> (model tooling, evaluation scripts).</p>
+      <h3>Languages</h3>
+      <p><b>Rust</b> — velox-serve engine and server. <b>CUDA C</b> — graph capture, benchmark harness.
+      <b>Python</b> — ML from scratch, GPT and LoRA builds. <b>Go</b> — mcpx scanner work. <b>SQL</b> — bounded
+      SQLite agent over a fixed schema.</p>
+    </div>
+    <div class="sk">
+      <h3>Inference</h3>
+      <p><b>KV cache paging</b>, <b>continuous batching</b>, <b>speculative decoding</b>, <b>quantization</b> (GGUF Q4_K_M),
+      <b>OpenAI-compatible API</b>, <b>Prometheus metrics</b>.</p>
+    </div>
+    <div class="sk">
+      <h3>AI red teaming</h3>
+      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity pinning</b>.
+      <b>Prompt-injection surface review</b>.</p>
+    </div>
+    <div class="sk">
+      <h3>Tools</h3>
+      <p><b>Linux</b> (WSL Ubuntu), <b>Git</b>, <b>GitHub Actions</b>, <b>Docker</b>, <b>pytest</b>.</p>
     </div>
     <div class="sk">
       <h3>Machine Learning</h3>
       <p><b>ML:</b> regression and classification, decision trees, ensembles, clustering, SVM, kNN,
       train/val/test design, cross-validation, class-imbalance handling.
       <b>Deep learning:</b> CNNs, LSTMs, self-attention, and neuroevolution.</p>
-    </div>
-    <div class="sk">
-      <h3>Foundations <i>· first principles</i></h3>
-      <p><b>Math &amp; internals:</b> linear algebra (SVD, QR, Cholesky, eigendecomposition, PCA), matrix calculus,
-      gradient descent and optimizers, backpropagation, convolutions, attention math, regularisation —
-      <b>implemented, not imported</b>.</p>
-    </div>
-    <div class="sk">
-      <h3>Languages &amp; Libraries</h3>
-      <p><b>Python</b>, NumPy, Pandas, Matplotlib, scikit-learn, TensorFlow / Keras, PyTorch, OpenCV, Rust,
-      TypeScript, Git &amp; GitHub Actions, Linux.</p>
     </div>
     <div class="sk">
       <h3>Engineering Practice</h3>
@@ -219,6 +222,19 @@
       <li>Includes decision-region plots and the recorded failures: a diverging gradient descent and an overfit forest, kept in the repo on purpose.</li>
     </ul>
     <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/iam-dev-Adarsh/ai-engineering-capstones">AI Engineering Projects</a> <i>· from scratch</i></h3>
+      <span class="tag">Upstream work</span>
+    </div>
+    <ul>
+      <li><b>A GPT trained from scratch</b> — tokenizer, attention and training loop written by hand, sampled with temperature control.</li>
+      <li><b>LoRA fine-tuning</b> on a small labelled dataset, with the adapter evaluated against the base model.</li>
+      <li><b>A FastAPI model gateway</b>, <b>hybrid RAG search</b> and a <b>bounded SQLite agent</b> — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
+    </ul>
+    <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
   </div>
 
   <div class="proj">

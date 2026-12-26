@@ -28,7 +28,7 @@
     events: [],
     repoList: [
       {name:"velox-serve", html_url:"https://github.com/iam-dev-Adarsh/velox-serve", description:"Rust inference server with a CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and a Next.js dashboard.", language:"Rust", pushed_at:"2026-12-18T00:00:00Z", stargazers_count:1, forks_count:0, topics:["inference","cuda","rust","llm"]},
-      {name:"docnest", html_url:"https://github.com/iam-dev-Adarsh/docnest", description:"Document workspace: Next.js client, Node server, Docker and a deployment path.", language:"JavaScript", pushed_at:"2026-11-21T00:24:56Z", stargazers_count:1, forks_count:0, topics:["nextjs","docker","documents"]},
+      {name:"docnest", html_url:"https://github.com/iam-dev-Adarsh/docnest", description:"Document workspace: web client, Node server, Docker and a deployment path.", pushed_at:"2026-11-21T00:24:56Z", stargazers_count:1, forks_count:0, topics:["nextjs","docker","documents"]},
       {name:"The-first-prinicple", html_url:"https://github.com/iam-dev-Adarsh/The-first-prinicple", description:"12 machine-learning algorithms implemented from first principles — derivations, runs and decision-region plots.", language:"Python", pushed_at:"2026-11-20T22:39:43Z", stargazers_count:1, forks_count:0, topics:["machine-learning","from-scratch","numpy"]}
     ]
   };

@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="assets/og.png"/>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Adarsh Singh","alternateName":"iam-dev-Adarsh","url":"https://github.com/iam-dev-Adarsh","email":"mailto:iamvoid03@gmail.com","jobTitle":"AI Infrastructure / Inference Engineer","description":"Early-career AI infrastructure and inference engineer. Builds LLM serving systems and measures them on consumer GPUs: a Rust inference server with a CUDA-graph speculative draft decoder, an OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.","knowsAbout":["LLM Inference","Speculative Decoding","Rust","CUDA","KV Cache","Quantization","Machine Learning","Deep Learning","Python","TensorFlow","Computer Vision","Natural Language Processing"],"sameAs":["https://github.com/iam-dev-Adarsh","https://github.com/iam-dev-Adarsh/velox-serve"],"knowsLanguage":["en"],"seeking":"Remote early-career roles in AI infrastructure and inference engineering"}
+{"@context":"https://schema.org","@type":"Person","name":"Adarsh Singh","alternateName":"iam-dev-Adarsh","url":"https://github.com/iam-dev-Adarsh","email":"mailto:iamvoid03@gmail.com","jobTitle":"AI Infrastructure / Inference Engineer","description":"Early-career AI infrastructure and inference engineer. Builds LLM serving systems and measures them on consumer GPUs: a Rust inference server with a CUDA-graph speculative draft decoder, an OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.","knowsAbout":["LLM Inference","Speculative Decoding","Rust","CUDA","KV Cache","Quantization","Machine Learning","Deep Learning","Python","Go","SQL"],"sameAs":["https://github.com/iam-dev-Adarsh","https://github.com/iam-dev-Adarsh/velox-serve"],"knowsLanguage":["en"],"seeking":"Remote early-career roles in AI infrastructure and inference engineering"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Adarsh Singh — Portfolio","url":"https://iam-dev-Adarsh.github.io/portfolio/","description":"Inference engineering portfolio: measured serving work, open-source contributions, live demos and an experiment log.","author":{"@type":"Person","name":"Adarsh Singh"}}
@@ -79,8 +79,11 @@
     <div class="thesis-inner">
       <div class="kicker">FIG. 1.0 — THE THESIS</div>
       <h2 class="mega">I don't use<br>black boxes.<br>I open <em>them.</em></h2>
-      <p class="say">The linear algebra, the gradients, the kernels — rebuilt by hand, then measured on the hardware I actually own. Tokens per second is the only review that counts.</p>
+      <p class="say">The linear algebra, the gradients, the kernels — rebuilt by hand, then measured on the hardware I actually own.</p>
       <div class="cta">
+        <!-- LIVE DEMO SLOT — velox-serve. Add the public demo URL here when it is ready; nothing else:
+             <a class="go" href="LIVE_DEMO_URL_HERE" target="_blank" rel="noopener">Open the live demo ↗</a>
+             Do not invent a URL. -->
         <a class="go" href="#works" data-go="works">See the work →</a>
         <a class="go ghost" href="https://github.com/iam-dev-Adarsh" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -107,32 +110,20 @@
     <div class="sh circle c1" style="width:110px;height:110px;background:rgba(229,41,127,.3);bottom:8%;right:8%"></div>
     <div class="tools-head">
       <div class="kicker">FIG. 2.75 — THE TOOLKIT</div>
-      <h2>Tools, <em>with receipts.</em></h2>
-      <p class="path-sub">Every card here has done real work. If I have not shipped with it and measured it, it does not get a card.</p>
+      <h2>Skills, <em>with receipts.</em></h2>
+      <p class="path-sub">Five languages and the work each did. Frameworks stay inside the project they served.</p>
     </div>
     <div class="tool-strip">
       <div class="tool-group">
-        <div class="kicker">FOUNDATIONS</div>
-        <div class="tool-card"><b>Python · NumPy</b><span>13 algorithms rebuilt from scratch — gradient descent to PCA</span></div>
+        <div class="kicker">SYSTEMS</div>
+        <div class="tool-card"><b>Rust</b><span>velox-serve engine and server — decoder loop, request handling, benchmark CLI</span></div>
+        <div class="tool-card"><b>CUDA C</b><span>CUDA graph capture for the draft decode step; the benchmark harness</span></div>
+        <div class="tool-card"><b>Go</b><span>mcpx scanner work, sent upstream as pull requests</span></div>
       </div>
       <div class="tool-group">
-        <div class="kicker">MODELLING</div>
-        <div class="tool-card"><b>TensorFlow · Keras</b><span>CNN on CIFAR-10 (63.32%) + stacked LSTM over 1.1M characters</span></div>
-        <div class="tool-card"><b>scikit-learn</b><span>TF-IDF + LinearSVC news classifier, evaluated honestly</span></div>
-        <div class="tool-card"><b>NEAT · Pygame</b><span>evolved driving agents — fitness 2,604 → 6,245</span></div>
-        <div class="tool-card"><b>OpenCV</b><span>image pipelines behind the classifier's top-3 predictions</span></div>
-      </div>
-      <div class="tool-group">
-        <div class="kicker">INFERENCE &amp; SERVING</div>
-        <div class="tool-card"><b>Rust · CUDA</b><span>velox-serve: a CUDA-graph speculative draft decoder — 25.61 tok/s on a 4 GB RTX 3050 Ti</span></div>
-        <div class="tool-card"><b>GGUF · quantized models</b><span>Qwen2.5-3B-Instruct Q4_K_M served from 1.94 GB of VRAM</span></div>
-        <div class="tool-card"><b>Next.js · TypeScript</b><span>the dashboard on top of the server, with per-tenant auth and rate limits</span></div>
-      </div>
-      <div class="tool-group">
-        <div class="kicker">ENGINEERING</div>
-        <div class="tool-card"><b>Git · GitHub</b><span>every wall on this page reads from it — automatically</span></div>
-        <div class="tool-card"><b>GitHub Actions</b><span>this exhibition builds and deploys itself through it</span></div>
-        <div class="tool-card"><b>HTML · CSS · JavaScript</b><span>this exhibition — hand-built, no framework</span></div>
+        <div class="kicker">MODELLING &amp; DATA</div>
+        <div class="tool-card"><b>Python</b><span>13 algorithms from scratch; the GPT and LoRA builds</span></div>
+        <div class="tool-card"><b>SQL</b><span>bounded SQLite agent over a fixed schema, checked with pytest</span></div>
       </div>
     </div>
   </section>
@@ -170,8 +161,6 @@
       <h2 class="mega">Adarsh Singh is<br>a <em>problem solver.</em></h2>
       <div class="me-cols">
         <div class="me-col"><h4>Who this</h4><p>Hello, this is Adarsh Singh. B.Tech in Electronics &amp; Communication at AKTU — graduating 2026.</p></div>
-        <div class="me-col"><h4>What purpose</h4><p>I don't use black boxes, I open them. Every model I build, I understand — that's the whole point.</p></div>
-        <div class="me-col"><h4>How good</h4><p>Measured, not claimed. velox-serve: 25.61 tok/s speculative vs 23.14 plain on a 4 GB RTX 3050 Ti (+10.7%), greedy parity 20/20, 16/16 concurrent requests coherent.</p></div>
         <div class="me-col"><h4>Where</h4><p>Remote-first · India · open to remote early-career AI infrastructure and inference roles.</p></div>
       </div>
     </div>
@@ -195,7 +184,8 @@
       <h2 class="mega">Let's build<br>something <em>that learns.</em></h2>
       <div class="socials" id="socials"></div>
       <div class="fine">
-        © 2026 Adarsh Singh — built from first principles.
+        Open to early-career AI infrastructure roles. iamvoid03@gmail.com.
+        <br>© 2026 Adarsh Singh — built from first principles.
         <img class="visitors" src="https://visitor-badge.laobi.icu/badge?page_id=iam-dev-Adarsh.portfolio" alt="visitor counter" width="67" height="20">
         <br>EXHIBITION ENDS HERE · SCROLL BACK ANY TIME ←
       </div>

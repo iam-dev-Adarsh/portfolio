@@ -28,6 +28,15 @@ const CONFIG = {
       repo: "The-first-prinicple",
       link: "https://github.com/iam-dev-Adarsh/The-first-prinicple",
       metric: "13 algos"
+    },
+    {
+      label: "AI Engineering",
+      title: "AI Engineering Projects",
+      desc: "A GPT trained from scratch, LoRA fine-tuning on a small dataset, a FastAPI model gateway, hybrid RAG search and a bounded SQLite agent. Tested with pytest and checked by CI on every push.",
+      tags: ["Python", "FastAPI", "RAG", "SQLite"],
+      repo: "ai-engineering-capstones",
+      link: "https://github.com/iam-dev-Adarsh/ai-engineering-capstones",
+      metric: "GPT · LoRA"
     }
   ],
 
@@ -55,8 +64,7 @@ const CONFIG = {
 
   socials: [
     ["GitHub ↗", "https://github.com/iam-dev-Adarsh"],
-    ["Email ↗", "mailto:iamvoid03@gmail.com"],
-    ["WhatsApp ↗", "https://wa.me/919439440544", "whatsapp"]
+    ["Email ↗", "mailto:iamvoid03@gmail.com"]
   ]
 };
 /* ═══════════════════ END CONFIG ═══════════════════ */
