@@ -124,11 +124,12 @@
     <h1 class="name">Adarsh <em>Singh</em></h1>
     <div class="role">AI Infrastructure / Inference Engineer &nbsp;·&nbsp; LLM Serving &amp; GPU Performance</div>
   </div>
-  <div class="contact">
+      <div class="contact">
     <a href="mailto:iamvoid03@gmail.com">iamvoid03@gmail.com</a><br>
     <a href="https://github.com/iam-dev-Adarsh">github.com/iam-dev-Adarsh</a><br>
     <a href="https://iam-dev-Adarsh.github.io/portfolio">iam-dev-Adarsh.github.io/portfolio</a><br>
-    India · UTC+5:30 · open to remote (EU / US overlap)
+    <a href="/_#/"
+    <b>Remote.</b> 1–8 pm IST for Europe, 9:30–11:30 pm IST for US Pacific.
   </div>
 </header>
 
@@ -170,6 +171,11 @@
       SQLite agent over a fixed schema.</p>
     </div>
     <div class="sk">
+      <h3>AI red teaming</h3>
+      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity</b>.
+      <b>Prompt-injection surface review</b>.</p>
+    </div>
+    <div class="sk">
       <h3>Inference</h3>
       <p><b>KV cache paging</b>, <b>continuous batching</b>, <b>speculative decoding</b>, <b>quantization</b> (GGUF Q4_K_M),
       <b>OpenAI-compatible API</b>, <b>Prometheus metrics</b>.</p>
@@ -182,6 +188,10 @@
     <div class="sk">
       <h3>Tools</h3>
       <p><b>Linux</b> (WSL Ubuntu), <b>Git</b>, <b>GitHub Actions</b>, <b>Docker</b>, <b>pytest</b>.</p>
+    </div>
+    <div class="sk">
+      <h3>How I work</h3>
+      <p>Tests that fail when the fix is reverted. Exact greedy parity checks (20/20). Measured numbers on real hardware, with the limits written down. Every claim linked to a commit, PR or run.</p>
     </div>
     <div class="sk">
       <h3>Machine Learning</h3>
@@ -227,11 +237,11 @@
   <div class="proj">
     <div class="proj-head">
       <h3><a href="https://github.com/iam-dev-Adarsh/ai-engineering-capstones">AI Engineering Projects</a> <i>· from scratch</i></h3>
-      <span class="tag">Upstream work</span>
+      <span class="tag">Foundations</span>
     </div>
     <ul>
       <li><b>A GPT trained from scratch</b> — tokenizer, attention and training loop written by hand, sampled with temperature control.</li>
-      <li><b>LoRA fine-tuning</b> on a small labelled dataset, with the adapter evaluated against the base model.</li>
+      <li><b>LoRA fine-tuning</b> on a small labelled dataset, the adapter evaluated against the base model.</li>
       <li><b>A FastAPI model gateway</b>, <b>hybrid RAG search</b> and a <b>bounded SQLite agent</b> — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
     </ul>
     <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
@@ -239,7 +249,7 @@
 
   <div class="proj">
     <div class="proj-head">
-      <h3>Open-Source Contributions</h3>
+      <h3>What maintainers said</h3>
       <span class="tag">Upstream work</span>
     </div>
     <ul>
@@ -248,6 +258,78 @@
       <li><b>Meshery</b> — pull request open.</li>
     </ul>
     <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
+  </div>
+</section>
+
+<section>
+  <h2><span>02b</span> What Maintainers Said</h2>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/rust-gpu/VulkanShaderExamples/issues/315">Rust-GPU #315</a> <i>· pipeline stats make the gate</i></h3>
+      <span class="tag">Review</span>
+    </div>
+    <ul>
+      <li><b>Carter Richardson</b> (VectorWare, Rust-GPU): "this is great work, thank you. Making the pipeline stats the gate and keeping timings report-only was the right call, and it matters more than I realised."</li>
+    </ul>
+    <div class="stackline">workshop: rust-gpu · issue: https://github.com/rust-gpu/VulkanShaderExamples/issues/315</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/rust-gpu/VulkanShaderExamples/pull/10">VulkanShaderExamples #10</a> <i>· Vulkan wiring</i></h3>
+      <span class="tag">Review</span>
+    </div>
+    <ul>
+      <li><b>Carter Richardson</b> (Rust-GPU): "nice work on VulkanShaderExamples#10, and good catch on the -s rust wiring."</li>
+    </ul>
+    <div class="stackline">workshop: rust-gpu · pr: https://github.com/rust-gpu/VulkanShaderExamples/pull/10</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/codemcpx/mcpx/pull/366">mcpx #366</a> <i>· clean up matched-count</i></h3>
+      <span class="tag">Merge</span>
+    </div>
+    <ul>
+      <li><b>Rohit Gollarahalli</b> (mcpx): "Thanks @iam-dev-Adarsh, this is ready... The full suite passes with -race and CI is green. Merging."</li>
+    </ul>
+    <div class="stackline">upstream: mcpx · pr: https://github.com/codemcpx/mcpx/pull/366</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/codemcpx/mcpx/pull/369">mcpx #369</a> <i>· partial-page tests</i></h3>
+      <span class="tag">Review</span>
+    </div>
+    <ul>
+      <li><b>Rohit Gollarahalli</b> (mcpx): "your new partial-page tests are good: putting r.rawTools = nil back makes them fail."</li>
+    </ul>
+    <div class="stackline">upstream: mcpx · pr: https://github.com/codemcpx/mcpx/pull/369</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/meshery/meshery/pull/25907">Meshery #25907</a> <i>· attest-first build</i></h3>
+      <span class="tag">Review</span>
+    </div>
+    <ul>
+      <li><b>Michael Vance</b> (Meshery): "good progress: the no-mistakes attestation now passes... the docs are added, and all checks are green except DCO."</li>
+      <li><b>Aisha Rahman</b> (Meshery): "thanks for pushing this through - verified just now: every required check is green... CodeRabbit's remaining notes are trivial."</li>
+      <li><b>Jill Bennet</b> (Meshery): "Good work! You might like to present your work in the upcoming, weekly Meshery development meeting."</li>
+    </ul>
+    <div class="stackline">upstream: meshery · pr: https://github.com/meshery/meshery/pull/25907</div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3><a href="https://github.com/layer5io/layer5/pull/1426">Layer5 docs #1426</a> <i>· small doc contribution</i></h3>
+      <span class="tag">Review</span>
+    </div>
+    <ul>
+      <li><b>Cooper Fitzgerald</b> (Layer5 docs): "Thanks for contributing."</li>
+    </ul>
+    <div class="stackline">upstream: layer5 · pr: https://github.com/layer5io/layer5/pull/1426</div>
   </div>
 </section>
 
