@@ -25,7 +25,7 @@
     body{background:#fff}
     .sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
     .no-print{display:none!important}
-    .page-break{break-before:page}
+    .page-break{display:none}
     .entry, .proj{break-inside:avoid}
   }
 
@@ -172,7 +172,7 @@
     </div>
     <div class="sk">
       <h3>AI red teaming</h3>
-      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity</b>.
+      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity pinning</b>.
       <b>Prompt-injection surface review</b>.</p>
     </div>
     <div class="sk">
@@ -181,31 +181,10 @@
       <b>OpenAI-compatible API</b>, <b>Prometheus metrics</b>.</p>
     </div>
     <div class="sk">
-      <h3>AI red teaming</h3>
-      <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity pinning</b>.
-      <b>Prompt-injection surface review</b>.</p>
-    </div>
-    <div class="sk">
       <h3>Tools</h3>
       <p><b>Linux</b> (WSL Ubuntu), <b>Git</b>, <b>GitHub Actions</b>, <b>Docker</b>, <b>pytest</b>.</p>
     </div>
-    <div class="sk">
-      <h3>How I work</h3>
-      <p data-live="how-i-work">Tests that fail when the fix is reverted. Exact greedy parity checks (20/20). Measured numbers on real hardware, with the limits written down. Every claim linked to a commit, PR or run.</p>
-    </div>
-    <div class="sk">
-      <h3>Machine Learning <span data-live="algo-count">(17)</span></h3>
-      <p><b>ML:</b> regression and classification, decision trees, ensembles, clustering, SVM, kNN,
-      train/val/test design, cross-validation, class-imbalance handling. <b>Deep learning:</b> CNNs, LSTMs, self-attention, and neuroevolution.
-      <b>Built from scratch:</b> <span data-live="algos-built">17</span> algorithms — derivations, runnable scripts and captured runs, numbered by folder in The-first-prinicple.</p>
-    </div>
-    <div class="sk">
-      <h3>Engineering Practice</h3>
-      <p><b>How I work:</b> fixed-seed benchmarks with mean and median reported, experiment logs kept even when the
-      result is bad, clean project structure and documentation, CI workflows, learning in public.</p>
-    </div>
-  </div>
-</section>
+    
 
 <section>
   <h2><span>02</span> Featured Projects</h2>
@@ -228,8 +207,7 @@
       <span class="tag">Foundations</span>
     </div>
     <ul>
-      <li>Rebuilt <b>13 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each.</li>
-      <li>Includes decision-region plots and the recorded failures: a diverging gradient descent and an overfit forest, kept in the repo on purpose.</li>
+      <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including decision-region plots and the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
     </ul>
     <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
   </div>
@@ -249,91 +227,17 @@
 
   <div class="proj">
     <div class="proj-head">
-      <h3>What maintainers said</h3>
+      <h3>Upstream contributions</h3>
       <span class="tag">Upstream work</span>
     </div>
     <ul>
-      <li><b>mcpx</b> — one merged pull request, one open.</li>
+      <li><b>mcpx</b> — one merged pull request (riff), one open.</li>
       <li><b>Rust-GPU / VulkanShaderExamples</b> — pull request open.</li>
       <li><b>Meshery</b> — pull request open.</li>
     </ul>
          <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
   </div>
-</section>
-
-<section>
-  <h2><span>02b</span> What Maintainers Said</h2>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/rust-gpu/VulkanShaderExamples/issues/315">Rust-GPU #315</a> <i>· pipeline stats make the gate</i></h3>
-      <span class="tag">Review</span>
-    </div>
-    <ul>
-      <li><b>Carter Richardson</b> (VectorWare, Rust-GPU): "this is great work, thank you. Making the pipeline stats the gate and keeping timings report-only was the right call, and it matters more than I realised."</li>
-    </ul>
-    <div class="stackline">workshop: rust-gpu · issue: https://github.com/rust-gpu/VulkanShaderExamples/issues/315</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/rust-gpu/VulkanShaderExamples/pull/10">VulkanShaderExamples #10</a> <i>· Vulkan wiring</i></h3>
-      <span class="tag">Review</span>
-    </div>
-    <ul>
-      <li><b>Carter Richardson</b> (Rust-GPU): "nice work on VulkanShaderExamples#10, and good catch on the -s rust wiring."</li>
-    </ul>
-    <div class="stackline">workshop: rust-gpu · pr: https://github.com/rust-gpu/VulkanShaderExamples/pull/10</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/codemcpx/mcpx/pull/366">mcpx #366</a> <i>· clean up matched-count</i></h3>
-      <span class="tag">Merge</span>
-    </div>
-    <ul>
-      <li><b>Rohit Gollarahalli</b> (mcpx): "Thanks @iam-dev-Adarsh, this is ready... The full suite passes with -race and CI is green. Merging."</li>
-    </ul>
-    <div class="stackline">upstream: mcpx · pr: https://github.com/codemcpx/mcpx/pull/366</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/codemcpx/mcpx/pull/369">mcpx #369</a> <i>· partial-page tests</i></h3>
-      <span class="tag">Review</span>
-    </div>
-    <ul>
-      <li><b>Rohit Gollarahalli</b> (mcpx): "your new partial-page tests are good: putting r.rawTools = nil back makes them fail."</li>
-    </ul>
-    <div class="stackline">upstream: mcpx · pr: https://github.com/codemcpx/mcpx/pull/369</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/meshery/meshery/pull/25907">Meshery #25907</a> <i>· attest-first build</i></h3>
-      <span class="tag">Review</span>
-    </div>
-    <ul>
-      <li><b>Michael Vance</b> (Meshery): "good progress: the no-mistakes attestation now passes... the docs are added, and all checks are green except DCO."</li>
-      <li><b>Aisha Rahman</b> (Meshery): "thanks for pushing this through - verified just now: every required check is green... CodeRabbit's remaining notes are trivial."</li>
-      <li><b>Jill Bennet</b> (Meshery): "Good work! You might like to present your work in the upcoming, weekly Meshery development meeting."</li>
-    </ul>
-    <div class="stackline">upstream: meshery · pr: https://github.com/meshery/meshery/pull/25907</div>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <h3><a href="https://github.com/layer5io/layer5/pull/1426">Layer5 docs #1426</a> <i>· small doc contribution</i></h3>
-      <span class="tag">Review</span>
-    </div>
-    <ul>
-      <li><b>Cooper Fitzgerald</b> (Layer5 docs): "Thanks for contributing."</li>
-    </ul>
-    <div class="stackline">upstream: layer5 · pr: https://github.com/layer5io/layer5/pull/1426</div>
-  </div>
-</section>
-
-<section class="page-break">
+</section><section class="page-break">
   <h2><span>03</span> Implementation Detail</h2>
   <p class="algos"><b>Implemented from scratch in NumPy</b> (The-first-prinicple): <span id="algo-chips">
     <span class="chip">Polynomial Features (vectorized)</span><span class="chip">StandardScaler</span>
@@ -345,10 +249,10 @@
   <p class="algos" style="margin-top:6px"><b>velox-serve method.</b> A small draft model proposes a run of tokens; the target model
     verifies the whole run in a single forward pass and keeps the longest matching prefix. The decode step is captured in a
     CUDA graph to remove launch overhead. Greedy sampling keeps the output identical to plain decoding, so the speed-up is free:
-    <b>20 of 20 prompts matched token for token</b>. The same 4 GB card also held <b>16 concurrent requests</b> with coherent output.</p>
-  <p class="algos" style="margin-top:6px"><b>Evaluation discipline.</b> Benchmarks use fixed prompts, fixed seeds and report both
-    mean and median. Memory is read from the device after load. When a result is bad — 63.32% on CIFAR-10, a diverging gradient
-    descent — the number and its limitation stay in the write-up.</p>
+    <b>20 of 20 prompts matched token for token</b>. The same 4 GB card also held <b>16 concurrent requests</b> with coherent output.
+    Benchmarks use fixed prompts, fixed seeds and report mean and median; memory is read from the device after load. When a
+    result is bad — 63.32% on CIFAR-10, a diverging gradient descent — the number and its limitation stay in the write-up.</p>
+  <p class="algos" style="margin-top:6px"><b>Built from scratch in NumPy:</b> 17 algorithms — derivations, runnable scripts and captured runs for each.</p>
 </section>
 
 <section>
