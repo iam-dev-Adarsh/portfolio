@@ -24,9 +24,7 @@
   @media print{
     body{background:#fff}
     .sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
-    .no-print{display:none!important}
-    .page-break{display:none}
-    .entry, .proj{break-inside:avoid}
+    .no-print{display:none!important}    .entry, .proj{break-inside:avoid}
   }
 
   /* ── header ── */
@@ -167,13 +165,7 @@
       <h3>AI red teaming</h3>
       <p><b>MCP tool-poisoning scan</b>. Gateway controls: <b>auth</b>, <b>rate limits</b>, <b>audit log</b>, <b>tool integrity pinning</b>.
       <b>Prompt-injection surface review</b>.</p>
-    </div>
-    <div class="sk">
-      <h3>Inference</h3>
-      <p><b>KV cache paging</b>, <b>continuous batching</b>, <b>speculative decoding</b>, <b>quantization</b> (GGUF Q4_K_M),
-      <b>OpenAI-compatible API</b>, <b>Prometheus metrics</b>.</p>
-    </div>
-    <div class="sk">
+    </div>    <div class="sk">
       <h3>Tools</h3>
       <p><b>Linux</b> (WSL Ubuntu), <b>Git</b>, <b>GitHub Actions</b>, <b>Docker</b>, <b>Kubernetes</b>, <b>pytest</b>.</p>
     </div>
@@ -230,51 +222,7 @@
     </ul>
          <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
   </div>
-</section><section class="page-break">
-  <h2><span>03</span> Implementation Detail</h2>
-  <p class="algos"><b>Implemented from scratch in NumPy</b> (The-first-prinicple): <span id="algo-chips">
-    <span class="chip">Polynomial Features (vectorized)</span><span class="chip">StandardScaler</span>
-    <span class="chip">K-Nearest Neighbors</span><span class="chip">Linear Regression (Gradient Descent)</span>
-    <span class="chip">Logistic Regression (Gradient Descent)</span><span class="chip">Support Vector Machine</span>
-    <span class="chip">K-Means Clustering</span><span class="chip">PCA (Covariance Method)</span>
-    <span class="chip">Neural Network Backpropagation</span><span class="chip">L1 / L2 Regularization</span>
-    <span class="chip">Dropout</span><span class="chip">Convolutions (valid &amp; same padding)</span></span></p>
-  <p class="algos" style="margin-top:6px"><b>velox-serve method.</b> A small draft model proposes a run of tokens; the target model
-    verifies the whole run in a single forward pass and keeps the longest matching prefix. The decode step is captured in a
-    CUDA graph to remove launch overhead. Greedy sampling keeps the output identical to plain decoding, so the speed-up is free:
-    <b>20 of 20 prompts matched token for token</b>. The same 4 GB card also held <b>16 concurrent requests</b> with coherent output.
-    Benchmarks use fixed prompts, fixed seeds and report mean and median; memory is read from the device after load. When a
-    result is bad — 63.32% on CIFAR-10, a diverging gradient descent — the number and its limitation stay in the write-up.</p>
-  <p class="algos" style="margin-top:6px"><b>Built from scratch in NumPy:</b> 17 algorithms — derivations, runnable scripts and captured runs for each.</p>
 </section>
-
-<section>
-  <h2><span>04</span> Education</h2>
-  <div class="entry">
-    <div>
-      <h3>B.Tech in Electronics &amp; Communication Engineering (ECE)</h3>
-      <p><b>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</b>, Uttar Pradesh, India<br>
-      Graduating 2026. Machine learning studied alongside the degree — linear algebra → neural networks → LLM serving —
-        documented in public.</p>
-    </div>
-    <div class="when">2022 — 2026</div>
-  </div>
-</section>
-
-<section>
-  <h2><span>05</span> Languages &amp; Working Style</h2>
-  <div class="two">
-    <div>
-      <h3>Languages</h3>
-      <p>English (professional working proficiency) · Hindi (native)</p>
-    </div>
-    <div>
-      <h3>Working style</h3>
-      <p>Remote-first; overlap with EU and US time zones. Written communicator — benchmark logs, technical notes, clear READMEs. Learning in public: every project published with its derivations and results.</p>
-    </div>
-  </div>
-</section>
-
 <footer>
   <span>Adarsh Singh — AI Infrastructure &amp; Inference Engineer</span>
   <span id="live-stamp">STATIC SNAPSHOT</span>
