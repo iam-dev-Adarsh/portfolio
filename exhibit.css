@@ -324,7 +324,7 @@ body{
   .p-cover .sh.t1{top:44%!important;left:6%!important;transform:rotate(18deg)!important}
   .p-thesis .sh.c1,.p-lab .sh.c1,.p-me .sh.c1,.p-contact .sh.c1,.p-tools .sh.c1{top:2%!important;left:auto!important;right:-48px!important;transform:none!important}
   .p-tools .sh.p1{top:1%!important;left:auto!important;right:-34px!important;transform:rotate(-8deg) scale(.8)!important}
-  .plate,.tool-card,.exp-item,.work-card,.more-card,.me-col{position:relative;z-index:2}
+  .plate,.tool-card,.exp-item,.work-card,.more-card,.me-col,.velox-demo{position:relative;z-index:2}
   .work-card{transition:none}
   .dp-zone{flex-direction:column;gap:6px}
   .dp-zname{flex:none}
