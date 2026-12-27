@@ -283,6 +283,7 @@ body{
 /* tablet widths: the cover panel is wider than the screen, so pin the button to the left edge */
 @media (min-width:761px) and (max-width:919px){
   .p-cover .hint{right:auto;left:58px}
+  .velox-demo{max-width:min(480px,calc(100vw - 330px))}
 }
 
 @media (max-width:760px){
