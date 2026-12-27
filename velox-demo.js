@@ -183,10 +183,9 @@
   }
 
   function send(){
-    var api = document.getElementById("velox-api");
     var promptEl = document.getElementById("velox-prompt");
     var sendBtn = document.getElementById("velox-send");
-    if(!api || !promptEl || !sendBtn) return;
+    if(!promptEl || !sendBtn) return;
     var prompt = promptEl.value;
     if(!prompt || !prompt.trim()) prompt = "hello in three words";
     promptEl.disabled = true;
