@@ -303,7 +303,9 @@
     focusWorkRow.refresh();
   }
   const workRowObs = new MutationObserver(() => { applyWorkFocus(); });
+  const _phone = !!(window.matchMedia && window.matchMedia("(max-width:760px)").matches);
   function attachWorkFocus() {
+    if (!_phone) return;
     const row = document.getElementById("work-row");
     if (!row) return;
     workRowObs.disconnect();
