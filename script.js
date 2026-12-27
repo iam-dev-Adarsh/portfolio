@@ -68,7 +68,7 @@ const CONFIG = {
   ],
 
   /* one-line now — update this weekly; renders below the hero line */
-  now: "Now: deploying velox-serve to a live GPU demo. Next: load tests and launch."
+  now: "Now: velox-serve live GPU demo is up. Next: load test numbers and launch posts."
 };
 
   /* live algo count from The-first-prinicple — count top-level folders whose name starts with a digit */

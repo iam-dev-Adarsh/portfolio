@@ -76,6 +76,27 @@
       <h1 class="mega">Adarsh<em>.Singh</em></h1>
       <p class="say">I make LLMs run faster on the GPU you already own. This is an exhibition of the measurements.</p>
       <p class="now" id="now-line"></p>
+      <div class="velox-demo" id="velox-demo">
+        <div class="velox-head">
+          <span class="velox-label">Live demo</span>
+          <span class="velox-badge" id="velox-badge">Replay</span>
+        </div>
+        <p class="velox-prompt-line">A public, OpenAI-compatible endpoint with streaming. First request can wake the GPU.</p>
+        <div class="velox-field">
+          <input type="text" id="velox-prompt" class="velox-input" placeholder="Prompt — for example: write a tiny Python function" autocomplete="off">
+          <button type="button" id="velox-send" class="velox-send">Send</button>
+        </div>
+        <div class="velox-output" id="velox-output"></div>
+        <div class="velox-stats">
+          <span class="velox-stat"><b id="velox-tokens">0</b> tokens</span>
+          <span class="velox-stat"><b id="velox-ms">—</b> elapsed</span>
+        </div>
+        <div class="velox-curl">
+          <button type="button" id="velox-curl" class="velox-curl-btn">Show curl</button>
+          <pre class="velox-curl-box" id="velox-curl-box"></pre>
+          <button type="button" id="velox-copy" class="velox-copy-btn">Copy</button>
+        </div>
+      </div>
     </div>
     <a class="hint" href="#works" data-go="works">Exhibition this way <b>→</b></a>
   </section>
@@ -93,7 +114,7 @@
         <!-- LIVE DEMO SLOT — velox-serve. Add the public demo URL here when it is ready; nothing else:
              <a class="go" href="LIVE_DEMO_URL_HERE" target="_blank" rel="noopener">Open the live demo ↗</a>
              Do not invent a URL. -->
-        <a class="go" href="#works" data-go="works">See the work →</a>
+        <a class="go" href="https://iam-dev-adarsh--velox-serve-serve.us-east.modal.run" target="_blank" rel="noopener">Open the live demo ↗</a>
         <a class="go ghost" href="https://github.com/iam-dev-Adarsh" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
