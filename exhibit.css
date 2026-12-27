@@ -62,7 +62,7 @@ body{
 .p-cover .now{font:600 .62rem/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a8494;margin-top:1rem;max-width:46ch}
 
 /* ── hero live demo panel ── */
-.velox-demo{margin:1.1rem 0 0 58px;max-width:480px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:6px 6px 0 rgba(23,20,27,.18);font-family:'IBM Plex Mono',monospace}
+.velox-demo{position:relative;z-index:2;margin:1.1rem 0 0 58px;max-width:480px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:6px 6px 0 rgba(23,20,27,.18);font-family:'IBM Plex Mono',monospace}
 .velox-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .velox-label{font:700 .62rem/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
 .velox-badge{font:700 .62rem/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;border:2px solid currentColor;border-radius:999px;padding:.32rem .6rem;color:var(--ink);background:var(--canvas)}
