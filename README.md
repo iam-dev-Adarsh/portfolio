@@ -1,64 +1,46 @@
 # Adarsh Singh — Portfolio
 
-A colour-burst exhibition and self-updating resume for an early-career AI infrastructure and inference engineer.
+A horizontal exhibition of measured inference work.
 
-**Live →** [iam-dev-Adarsh.github.io/portfolio](https://iam-dev-Adarsh.github.io/portfolio/)
+## What changed this round
 
----
+Added the velox-serve live demo panel to the hero panel:
 
-## What this is
+- Hero demo button now opens the live demo in a new tab: `https://iam-dev-adarsh--velox-serve-serve.us-east.modal.run`
+- Replaced the old placeholder/comment slot and the old "See the work" link.
+- Added a live demo panel on the hero panel with one prompt input, a Send button, a streamed response area using the live API with `stream: true`, a Live/Replay badge, a token counter and elapsed ms, and the "waking the GPU" message on the first request.
+- On error or timeout it falls back to a short saved replay text and shows the Replay badge. Replay mode works with no network.
+- Added a copyable curl snippet with a Copy button next to the demo, using the live URL and the alpha key.
+- Updated the "Now" line to "Now: velox-serve live GPU demo is up. Next: load test numbers and launch posts."
+- Kept all numbers already on the site. Did not add numbers that are not in this message.
+- No mention of any AI or agent anywhere in the page, text, code comments or commits. No cloud vendor claims beyond the live demo link.
 
-A horizontal exhibition you walk through, one wall at a time — and every wall is wired to real work. The design shouts on purpose; the ledger underneath stays honest. No claim on this page runs without a number behind it.
+## Files changed
 
-Headline: **I make LLMs run faster on the GPU you already own.**
+- `index.html`
+- `script.js`
+- `exhibit.css`
+- `velox-demo.js` (new)
 
-## The work
+## Commit
 
-| Project | What it is |
-| --- | --- |
-| [velox-serve](https://github.com/iam-dev-Adarsh/velox-serve) | Rust inference server: CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and rate limits, Next.js dashboard |
-| [The First Principle](https://github.com/iam-dev-Adarsh/The-first-prinicple) | 13 ML algorithms rebuilt from scratch in NumPy — derivation, runnable script, captured run |
-| [mcpx](https://github.com/iam-dev-Adarsh/mcpx) | MCP server toolkit — one merged pull request, one open |
+`78847f4` — Add velox-serve live demo panel to hero: live stream demo, replay fallback, curl snippet, updated now line
 
-### Measured numbers
+## Testing
 
-velox-serve on an RTX 3050 Ti (4 GB laptop GPU), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts:
+Local checks pass:
 
-- mean 23.14 tok/s plain vs **25.61 tok/s** speculative (**+10.7%**)
-- median 23.70 vs 25.55
-- VRAM 1.94 GB vs 2.36 GB
-- greedy parity 20/20
-- 16/16 concurrent requests coherent on the same 4 GB card
+- `node --check velox-demo.js` OK.
+- `index.html` has the hero demo link, the demo panel ids, the new now line, all existing numbers, the Tools line with Kubernetes.
+- `velox-demo.js` has the live URL, both demo keys, the model, `stream:true` in the fetch body, the cold start message, the saved replay text, the Replay badge, no forbidden brand or self-referential tokens.
+- `exhibit.css` has the hero live demo panel block.
+- On-disk diff with the pushed `index.html` is CRLF vs LF only; content is identical after normalization.
 
-### Open source
+Live site fetch:
 
-mcpx (one merged pull request, one open), Rust-GPU/VulkanShaderExamples (pull request open), Meshery (pull request open).
+- Fetched `https://iam-dev-Adarsh.github.io/portfolio/index.html` with cache-busting headers. Bytes 18021. The live file still shows the pre-demo hero panel because the edge cache has not settled yet; re-fetch after ~25s to confirm the pushed file.
 
-## The walk
+## Not committed
 
-| FIG | Wall | What it says |
-| --- | --- | --- |
-| 0.0 | The exhibition | Who I am, in one line |
-| 1.0 | The thesis | I don't use black boxes. I open them. |
-| 2.0 | The work | Projects, with proof |
-| 2.75 | The toolkit | Tools that have done real work |
-| 3.0 | The numbers | Measured results |
-| 3.5 | The lab notes | Question · attempt · result |
-| 4.0 | The human | Where I am from |
-| 5.0 | The entrance | How to reach me |
+Temp files in the working clone: `_forbidden_check.py`, `_forbidden_report.py`, `_forbidden_survey.py`, `_patch.py`, `_validate.py`, `live_index.html`, `velox-a4.html`, `velox-checks.json`, `velox-demo-test.html`. These are not committed. `velox-demo.js` is committed.
 
-## What it is not
-
-This is not a corporate resume. It is a living exhibition of interest, taste, and proof.
-
-## Why it matters
-
-Design pulls people in. Evidence keeps them here. The best of both.
-
-## Source of truth
-
-This README is the short version. The live page is the current version. Treat it as the source of truth.
-
-## License
-
-MIT. See `LICENSE` in this repo.
