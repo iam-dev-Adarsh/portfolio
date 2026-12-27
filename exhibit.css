@@ -294,8 +294,13 @@ body{
   .p-contact{min-height:140vh}
   .p-contact .mega{font-size:clamp(2.5rem,10vw,3.4rem)}
   .p-work{padding:84px 22px}
-  .work-row{flex-wrap:wrap;gap:18px}
-  .work-card{flex:1 1 260px;height:auto;min-height:420px}
+  .work-row{flex-wrap:nowrap;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px 0 0;cursor:default;position:relative}
+  .work-row::-webkit-scrollbar{display:none}
+  .work-row .work-card,.work-row .more-card{flex:0 0 82vw;scroll-snap-align:center;height:auto;min-height:420px;transform:scale(.96);filter:brightness(.72);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1),filter .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s cubic-bezier(.22,.61,.36,1);will-change:transform,filter,box-shadow}
+  .work-row .work-card.in-focus{transform:scale(1);filter:brightness(1);box-shadow:0 28px 55px rgba(0,0,0,.5)}
+  .work-row > a.work-card:not(.hidden-card):last-of-type{scroll-snap-align:end}
+  .work-row > .more-card{scroll-snap-align:end}
+  .work-row .more-card.in-focus{box-shadow:0 28px 55px rgba(0,0,0,.5)}
   .work-cover{height:190px}
   .work-card.mini .work-cover{height:150px}
   .p-nums{flex-wrap:wrap;gap:36px;padding:84px 22px}
@@ -338,5 +343,6 @@ body{
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .work-row .work-card,.work-row .more-card{transform:none!important;filter:brightness(1)!important;box-shadow:none!important;will-change:auto}
   .exhibit{scroll-behavior:auto}
 }

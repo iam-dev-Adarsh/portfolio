@@ -243,8 +243,76 @@
   }
   renderLab();
 
+
+  /* phone-only swipe focus: nearest card sits larger and brighter */
+  const focusWorkRow = (() => {
+    const row = document.getElementById("work-row");
+    if (!row) return null;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    function nearest() {
+      if (!row || !row.children.length) return null;
+      const mid = row.scrollLeft + row.clientWidth / 2;
+      let best = null, bestDist = Infinity;
+      for (const c of row.children) {
+        if (c.classList.contains("more-card")) {
+          // more-card is tacked at the end; keep it reachable but prefer real cards
+          const cx = c.offsetLeft + c.offsetWidth / 2;
+          const d = Math.abs(cx - mid);
+          if (d < bestDist) { bestDist = d; best = c; }
+          continue;
+        }
+        const card = c.querySelector?.("a.work-card") || c;
+        if (card.tagName !== "A" || !card.classList.contains("work-card")) continue;
+        const cx = card.offsetLeft + card.offsetWidth / 2;
+        const d = Math.abs(cx - mid);
+        if (d < bestDist) { bestDist = d; best = card; }
+      }
+      return best;
+    }
+    function tick() {
+      const card = nearest();
+      for (const c of row.children) {
+        const target = c.classList.contains("more-card") ? c : (c.querySelector("a.work-card") || c);
+        if (target && target.classList.contains("work-card")) {
+          target.classList.toggle("in-focus", target === card);
+        } else if (c.classList.contains("more-card")) {
+          c.classList.toggle("in-focus", c === card);
+        }
+      }
+    }
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; tick(); });
+    }
+    row.addEventListener("scroll", onScroll, { passive: true });
+    row.addEventListener("transitionend", onScroll, { passive: true });
+    return { refresh: tick, reduce };
+  })();
+  function applyWorkFocus() {
+    if (!focusWorkRow) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      const row = document.getElementById("work-row");
+      if (row) for (const c of row.children) {
+        const target = c.classList.contains("more-card") ? c : (c.querySelector("a.work-card") || c);
+        if (target && target.classList.contains("work-card")) target.classList.remove("in-focus");
+      }
+      return;
+    }
+    focusWorkRow.refresh();
+  }
+  const workRowObs = new MutationObserver(() => { applyWorkFocus(); });
+  function attachWorkFocus() {
+    const row = document.getElementById("work-row");
+    if (!row) return;
+    workRowObs.disconnect();
+    workRowObs.observe(row, { childList: true, subtree: true, attributes: false });
+    applyWorkFocus();
+  }
+  attachWorkFocus();
+  window.__renderExhibit = d => { renderWork(d); attachWorkFocus(); };
   /* live.js calls this on every refresh — the walk keeps itself current */
-  window.__renderExhibit = d => { renderWork(d); };
   /* reconcile: live data may land before or after this script — catch both */
   const reconcile = () => {
     if (!window.__lastData) return false;
