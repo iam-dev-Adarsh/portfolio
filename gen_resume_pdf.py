@@ -46,7 +46,7 @@ def build():
         ("Languages", "Rust (velox-serve engine and server). CUDA C (graph capture, benchmark harness). Python (ML from scratch, GPT and LoRA builds). Go (mcpx scanner work). SQL (bounded SQLite agent over a fixed schema)."),
         ("Inference", "KV cache paging, continuous batching, speculative decoding, quantization (GGUF Q4_K_M), OpenAI-compatible API, Prometheus metrics."),
         ("AI red teaming", "MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity. Prompt-injection surface review."),
-        ("Tools", "Linux (WSL Ubuntu), Git, GitHub Actions, Docker, pytest."),
+        ("Tools", "Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest."),
         ("Machine learning", "ML: regression and classification, decision trees, ensembles, clustering, SVM, kNN, train/val/test design, cross-validation, class-imbalance handling. Deep learning: CNNs, LSTMs, self-attention, and neuroevolution."),
         ("Engineering practice", "Fixed-seed benchmarks with mean and median reported, experiment logs kept even when the result is bad, clean project structure and documentation, CI workflows, learning in public."),
     ]
@@ -58,20 +58,20 @@ def build():
         "<b>velox-serve</b> — Rust inference server with a CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard. <b>Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts:</b> mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; median 23.70 vs 25.55; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card. https://github.com/iam-dev-Adarsh/velox-serve",
         bullet))
     s.append(Paragraph(
-        "<b>The First Principle</b> — 13 algorithms rebuilt in NumPy with no library shortcuts: derivations, runnable scripts and captured runs for each; includes decision-region plots and recorded failures (a diverging gradient descent, an overfit forest), kept in the repo on purpose. https://github.com/iam-dev-Adarsh/The-first-prinicple",
+        "<b>The First Principle</b> — 17 algorithms rebuilt in NumPy with no library shortcuts: derivations, runnable scripts and captured runs for each; includes decision-region plots and recorded failures (a diverging gradient descent, an overfit forest), kept in the repo on purpose. https://github.com/iam-dev-Adarsh/The-first-prinicple",
         bullet))
     s.append(Paragraph(
         "<b>AI Engineering Projects</b> — a GPT trained from scratch (tokenizer, attention and training loop by hand, temperature-controlled sampling), LoRA fine-tuning on a small labelled dataset (adapter evaluated against the base model), and a FastAPI model gateway, hybrid RAG search and bounded SQLite agent — every part checked with pytest and run by CI on each push. https://github.com/iam-dev-Adarsh/ai-engineering-capstones",
         bullet))
     s.append(Paragraph(
-        "<b>Open-source contributions</b> — mcpx: one merged pull request, one open. Rust-GPU / VulkanShaderExamples: pull request open. Meshery: pull request open.",
+        "<b>Open-source contributions</b> — mcpx: two merged pull requests. Rust-GPU / VulkanShaderExamples: pull request open. Meshery: pull request open.",
         bullet))
     s.append(Paragraph("What maintainers said", section))
     quotelist = [
-        ("Rust-GPU #315", "this is great work, thank you. Making the pipeline stats the gate and keeping timings report-only was the right call, and it matters more than I realised.", "https://github.com/rust-gpu/VulkanShaderExamples/issues/315"),
+        ("Rust-GPU / VulkanShaderExamples #10", "this is great work, thank you. Making the pipeline stats the gate and keeping timings report-only was the right call, and it matters more than I realised.", "https://github.com/rust-gpu/VulkanShaderExamples/pull/10"),
         ("VulkanShaderExamples #10", "nice work on VulkanShaderExamples#10, and good catch on the -s rust wiring.", "https://github.com/rust-gpu/VulkanShaderExamples/pull/10"),
-        ("mcpx #366", "Thanks @iam-dev-Adarsh, this is ready... The full suite passes with -race and CI is green. Merging.", "https://github.com/codemcpx/mcpx/pull/366"),
-        ("mcpx #369", "your new partial-page tests are good: putting r.rawTools = nil back makes them fail.", "https://github.com/codemcpx/mcpx/pull/369"),
+        ("mcpx #366", "Thanks @iam-dev-Adarsh, this is ready... The full suite passes with -race and CI is green. Merging.", "https://github.com/rohitgollarahalli/mcpx/pull/366"),
+        ("mcpx #369", "your new partial-page tests are good: putting r.rawTools = nil back makes them fail.", "https://github.com/rohitgollarahalli/mcpx/pull/369"),
         ("Meshery #25907", "good progress: the no-mistakes attestation now passes... the docs are added, and all checks are green except DCO.", "https://github.com/meshery/meshery/pull/25907"),
         ("Meshery #25907", "thanks for pushing this through - verified just now: every required check is green... CodeRabbit's remaining notes are trivial.", "https://github.com/meshery/meshery/pull/25907"),
         ("Meshery #25907", "Good work! You might like to present your work in the upcoming, weekly Meshery development meeting.", "https://github.com/meshery/meshery/pull/25907"),

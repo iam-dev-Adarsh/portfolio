@@ -43,8 +43,8 @@ const CONFIG = {
   /* open-source work — real pull requests only */
   openSource: [
     {
-      name: "mcpx", repo: "mcpx", metric: "1 merged PR",
-      desc: "Upstream contribution — one pull request merged, one still open. Read the codebase, matched its conventions, answered review.",
+      name: "mcpx", repo: "mcpx", metric: "2 merged PRs",
+      desc: "Upstream contribution — two pull requests merged. Read the codebase, matched its conventions, answered review.",,
       tags: ["Go", "MCP", "Open Source"],
       url: "https://github.com/iam-dev-Adarsh/mcpx"
     },
@@ -68,7 +68,7 @@ const CONFIG = {
   ],
 
   /* one-line now — update this weekly; renders below the hero line */
-  now: "Now: velox-serve live GPU demo is up. Next: load test numbers and launch posts."
+  now: "Now: velox-serve live GPU demo is up. Next: launch posts."
 };
 
   /* live algo count from The-first-prinicple — count top-level folders whose name starts with a digit */
