@@ -1,0 +1,66 @@
+=== forbidden-phrase scan on new PDF and generators ===
+
+Files scanned:
+- Adarsh_Singh_Resume.pdf (text layer from fitz)
+- gen_resume_pdf2.py
+- gen_resume_pdf.py
+
+Forbidden patterns checked:
+- Anthropic
+- Google Cloud
+- AWS
+- Azure
+- Modal Inc
+- serverless GPU platform
+- I am an AI / this AI / the AI
+- I am an agent / this agent / agentic / AI agent / autonomous agent
+
+Scan on PDF text:
+Anthropic in pdf: False
+Google Cloud in pdf: False
+AWS in pdf: False
+Azure in pdf: False
+Modal Inc in pdf: False
+serverless GPU platform in pdf: False
+I am an AI in pdf: False
+this AI in pdf: False
+the AI in pdf: False
+I am an agent in pdf: False
+this agent in pdf: False
+agentic in pdf: False
+AI agent in pdf: False
+autonomous agent in pdf: False
+
+Scan on gen_resume_pdf2.py:
+Anthropic: False
+Google Cloud: False
+AWS: False
+Azure: False
+Modal Inc: False
+serverless GPU platform: False
+I am an AI: False
+this AI: False
+the AI: False
+I am an agent: False
+this agent: False
+agentic: False
+AI agent: False
+autonomous agent: False
+
+Scan on gen_resume_pdf.py:
+Anthropic: False
+Google Cloud: False
+AWS: False
+Azure: False
+Modal Inc: False
+serverless GPU platform: False
+I am an AI: False
+this AI: False
+the AI: False
+I am an agent: False
+this agent: False
+agentic: False
+AI agent: False
+autonomous agent: False
+
+Result: no forbidden phrases found.
