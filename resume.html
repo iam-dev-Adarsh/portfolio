@@ -9,128 +9,206 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ═══ Resume — Navy & Gold identity. Print: A4, 2 pages. ═══ */
-  @page{size:A4;margin:10mm}
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --ink:#0A1526; --muted:#5A6475; --line:#E3DCCF; --paper:#FAF8F5;
-    --gold:#B98A2F; --gold-soft:#F4EBD9; --slate:#41516B;
-    --mono:'JetBrains Mono',monospace; --sans:'Space Grotesk',sans-serif; --serif:'Instrument Serif',serif;
+  /* Resume — navy and gold identity. One page, A4. */
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0A1526;
+    --muted: #5A6475;
+    --line: #E3DCCF;
+    --paper: #FAF8F5;
+    --gold: #B98A2F;
+    --gold-soft: #F4EBD9;
+    --slate: #41516B;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+    --serif: 'Instrument Serif', serif;
   }
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-family:var(--sans);color:var(--ink);background:#E7E8EB;line-height:1.5;font-size:10pt}
-  .sheet{width:210mm;min-height:297mm;margin:22px auto;background:var(--paper);padding:15mm 16mm;
-    box-shadow:0 24px 70px rgba(20,30,50,.18)}
-  @media print{
-    body{background:#fff}
-    .sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
-    .no-print{display:none!important}    .entry, .proj{break-inside:avoid}
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: #E7E8EB;
+    line-height: 1.5;
+    font-size: 10pt;
+  }
+    .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 22px auto;
+    background: var(--paper);
+    padding: 12mm 14mm 10mm;
+    box-shadow: 0 24px 70px rgba(20,30,50,.18);
+    overflow: hidden;
+  }
+  @media print {
+    body { background: #fff; }
+    .sheet { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    .no-print { display: none !important; }
+    .block, .proj, .entry, .skills { break-inside: avoid; }
   }
 
-  /* ── header ── */
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
-    border-bottom:2.5px solid var(--ink);padding-bottom:10px}
-  .name{font-family:var(--serif);font-size:34pt;line-height:1;letter-spacing:.01em}
-  .name em{color:var(--gold)}
-  .role{font-family:var(--mono);font-size:8.5pt;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--slate);margin-top:7px}
-  .contact{text-align:right;font-size:8.6pt;line-height:1.85;color:var(--muted)}
-  .contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
-  .tagline{margin:8px 0 2px;font-family:var(--serif);font-style:italic;font-size:12.5pt;color:var(--gold)}
-
-  /* ── sections ── */
-  section{margin-top:8px}
-  h2{font-family:var(--mono);font-size:8.2pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:3px}
-  h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  h2 span{color:var(--gold)}
-
-  p.summary{font-size:9.6pt;line-height:1.55;color:#2B3648}
-  p.summary b{color:var(--ink)}
-  p.skillline{font-size:8.6pt;color:#2B3648}
-  p.skillline b{color:var(--ink);font-weight:600}
-  p.edu-line{font-size:8.8pt;color:#2B3648;margin-top:1px}
-  p.edu-line b{color:var(--ink)}
-
-  /* ── numbers ── */
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:7px 0 2px;}
-  .stats div{border-left:2px solid var(--gold);padding-left:10px;word-break:break-word;}
-  .stats strong{font-family:var(--serif);font-size:14pt;line-height:1;display:block}
-  .stats small{font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-
-  /* ── skills grid ── */
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:11px 26px}
-  .sk h3{font-size:8.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
-  .sk h3 i{font-style:normal;color:var(--gold)}
-
-  /* ── featured projects grid ── */
-  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
-  .proj{margin-bottom:0;padding:6px 10px;background:#fff;border:1px solid var(--line);
-    border-left:3px solid var(--gold);border-radius:6px}
-  .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .proj h3{font-size:10.2pt;font-weight:700}
-  .proj h3 i{font-style:normal;color:var(--gold)}
-  .proj h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
-  .proj .tag{font-family:var(--mono);font-size:7.2pt;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--slate);background:var(--gold-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
-  .proj ul{margin-top:3px;padding-left:15px}
-  .proj li{font-size:8.8pt;line-height:1.45;color:#2B3648;margin-top:2px}
-  .proj li b{color:var(--ink)}
-  .stackline{margin-top:3px;font-family:var(--mono);font-size:7.4pt;letter-spacing:.04em;color:var(--slate)}
-
-  .algos{font-size:8.8pt;line-height:1.7;color:#2B3648}
-  .algos b{color:var(--ink)}
-  .chip{display:inline-block;font-family:var(--mono);font-size:7.3pt;padding:1.5px 7px;margin:1.5px 2px 1.5px 0;
-    border:1px solid var(--line);border-radius:99px;color:var(--slate);background:#fff;white-space:nowrap}
-
-  /* ── education & extras ── */
-  .entry{margin-bottom:6px}
-  .entry h3{font-size:10pt}
-  .entry .when{font-family:var(--mono);font-size:8pt;color:var(--slate);white-space:nowrap}
-  .entry p{font-size:8.8pt;color:#2B3648;margin-top:1px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
-  .two h3{font-size:9.4pt;font-weight:700;margin-bottom:3px}
-  .two p, .two li{font-size:8.7pt;line-height:1.6;color:#2B3648}
-  .two ul{padding-left:15px}
-
-  footer{margin-top:11px;border-top:1px solid var(--line);padding-top:7px;
-    font-family:var(--mono);font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    display:flex;justify-content:space-between}
-
-  .print-btn{position:fixed;right:22px;bottom:22px;background:var(--ink);color:var(--paper);
-    border:0;border-radius:99px;padding:12px 22px;font-family:var(--sans);font-size:12px;font-weight:600;
-    cursor:pointer;box-shadow:0 12px 30px rgba(10,21,38,.3);z-index:10}
-
-  /* ── phone / tablet fit (must come last: base rules override earlier media blocks) ── */
-  @media(max-width:840px){
-    .sheet{width:auto;min-height:auto;margin:12px;padding:26px 20px}
+  /* header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 9px;
   }
-  @media(max-width:640px){
-    header{flex-direction:column;align-items:flex-start;gap:10px}
-    .contact{text-align:left}
-    .name{font-size:26pt}
-    .skills,.two,.proj-grid{grid-template-columns:1fr}
-    .stats{flex-wrap:wrap;gap:12px}
-    .proj-head{flex-direction:column;gap:4px}
+  .name { font-family: var(--serif); font-size: 33pt; line-height: 1; letter-spacing: .01em; }
+  .name em { color: var(--gold); }
+  .role {
+    font-family: var(--mono);
+    font-size: 8.4pt;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 6px;
+  }
+  .contact { text-align: right; font-size: 8.5pt; line-height: 1.9; color: var(--muted); }
+  .contact a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .tagline { margin: 7px 0 1px; font-family: var(--serif); font-style: italic; font-size: 12pt; color: var(--gold); }
+
+  /* sections */
+  section { margin-top: 7px; }
+  h2 {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2 span { color: var(--gold); }
+
+  p.summary { font-size: 9.4pt; line-height: 1.5; color: #2B3648; }
+  p.summary b { color: var(--ink); }
+  p.field { font-size: 8.4pt; color: #2B3648; margin-top: 1px; }
+  p.field b { color: var(--ink); }
+
+  /* numbers strip */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin: 6px 0 1px; }
+  .stats div { border-left: 2px solid var(--gold); padding-left: 9px; word-break: break-word; }
+  .stats strong { font-family: var(--serif); font-size: 13.5pt; line-height: 1; display: block; }
+  .stats small { font-size: 7.2pt; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 24px; }
+  .sk h3 { font-size: 8.4pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: 3px; }
+
+  /* projects */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+  .proj {
+    margin-bottom: 0;
+    padding: 5px 9px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 5px;
+  }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .proj h3 { font-size: 9.8pt; font-weight: 700; }
+  .proj h3 i { font-style: normal; color: var(--gold); }
+  .proj h3 a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .proj .tag {
+    font-family: var(--mono);
+    font-size: 7pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    background: var(--gold-soft);
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .proj ul { margin-top: 2px; padding-left: 14px; }
+  .proj li { font-size: 8.4pt; line-height: 1.4; color: #2B3648; margin-top: 1px; }
+  .proj li b { color: var(--ink); }
+  .stackline {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    letter-spacing: .03em;
+    color: var(--slate);
+  }
+
+  /* extras */
+  .entry { margin-bottom: 5px; }
+  .entry h3 { font-size: 9.6pt; }
+  .entry .when { font-family: var(--mono); font-size: 7.8pt; color: var(--slate); white-space: nowrap; }
+  .entry p { font-size: 8.4pt; color: #2B3648; margin-top: 1px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 24px; }
+  .two h3 { font-size: 9.2pt; font-weight: 700; margin-bottom: 2px; }
+  .two p, .two li { font-size: 8.4pt; line-height: 1.55; color: #2B3648; }
+  .two ul { padding-left: 14px; }
+
+  footer {
+    margin-top: 9px;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    font-family: var(--mono);
+    font-size: 7pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .print-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    border-radius: 99px;
+    padding: 11px 20px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(10,21,38,.3);
+    z-index: 10;
+  }
+
+  /* phone / tablet fit — base rules override earlier media blocks */
+  @media (max-width: 840px) {
+    .sheet { width: auto; min-height: auto; margin: 12px; padding: 24px 18px; }
+  }
+  @media (max-width: 640px) {
+    header { flex-direction: column; align-items: flex-start; gap: 9px; }
+    .contact { text-align: left; }
+    .name { font-size: 25pt; }
+    .skills, .two, .proj-grid { grid-template-columns: 1fr; }
+    .stats { flex-wrap: wrap; gap: 11px; }
+    .proj-head { flex-direction: column; gap: 3px; }
   }
 </style>
 </head>
 <body>
-<button class="print-btn no-print" onclick="window.print()">⤓ Download / Print PDF</button>
+<button class="print-btn no-print" onclick="window.print()">Download / Print PDF</button>
 
 <div class="sheet">
 
 <header>
   <div>
     <h1 class="name">Adarsh <em>Singh</em></h1>
-    <div class="role">AI Infrastructure / Inference Engineer &nbsp;·&nbsp; LLM Serving &amp; GPU Performance</div>
+    <div class="role">AI Infrastructure / Inference Engineer &nbsp;·&nbsp; LLM Serving and GPU Performance</div>
   </div>
-      <div class="contact">
+  <div class="contact">
     <a href="mailto:iamvoid03@gmail.com">iamvoid03@gmail.com</a><br>
     <a href="https://github.com/iam-dev-Adarsh">github.com/iam-dev-Adarsh</a><br>
     <a href="https://iam-dev-Adarsh.github.io/portfolio">iam-dev-Adarsh.github.io/portfolio</a><br>
-    <a href="/_#/"
-    <b>Remote.</b> 1–8 pm IST for Europe, 9:30–11:30 pm IST for US Pacific.
+    <b>Remote.</b> 1 to 8 pm IST for Europe, 9:30 to 11:30 pm IST for US Pacific.<br>
+    [PHONE TBD]
   </div>
 </header>
 
@@ -138,85 +216,121 @@
 
 <section>
   <p class="summary">
-    <b>Early-career AI infrastructure and inference engineer</b>, 2026 B.Tech (ECE) graduate. I build LLM serving systems and measure them on consumer hardware: a Rust server with a <b>CUDA-graph speculative draft decoder</b>, an OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.
+    <b>Early-career AI infrastructure and inference engineer</b>, 2026 B.Tech (ECE) graduate. Builds LLM serving systems and
+    measures them on consumer hardware: a Rust server with a <b>CUDA-graph speculative draft decoder</b>, an
+    OpenAI-compatible API with per-tenant auth and rate limits, and a Next.js dashboard.
   </p>
   <div class="stats">
-    <div><strong>25.61</strong><small>tok/s · spec decode</small></div>
-    <div><strong>+10.7%</strong><small>vs plain</small></div>
+    <div><strong>about 2.5x</strong><small>behind llama.cpp today</small></div>
+    <div><strong>70.12</strong><small>tok/s · llama.cpp</small></div>
+    <div><strong>26.40</strong><small>tok/s · velox-serve</small></div>
     <div><strong>20/20</strong><small>greedy parity</small></div>
     <div><strong>16/16</strong><small>concurrent 4 GB</small></div>
-    <div><strong>1.94 GB</strong><small>VRAM · Q4_K_M</small></div>
   </div>
 </section>
 
 <section>
-  <h2><span>01</span> Skills &amp; Stack / Featured Projects</h2>
-  <div style="margin-bottom:10px">
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px">
+  <h2><span>01</span> Skills and Stack / Featured Projects</h2>
+  <div style="margin-bottom:8px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px 16px">
       <div class="sk">
-        <h3>LLM Inference &amp; Serving</h3>
-        <p class="skillline"><b>LLM inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
+        <h3>LLM Inference and Serving</h3>
+        <p class="field"><b>Inference:</b> speculative decoding, KV cache paging, continuous batching, quantization, OpenAI-compatible API, Prometheus metrics.</p>
       </div>
       <div class="sk">
         <h3>Languages</h3>
-        <p class="skillline"><b>Languages:</b> Rust (velox-serve engine and server), CUDA C (graph capture, benchmark harness), Python (ML from scratch, GPT and LoRA builds), Go (mcpx scanner work), SQL (bounded SQLite agent over a fixed schema).</p>
+        <p class="field"><b>Languages:</b> Rust (velox-serve engine and server), CUDA C (graph capture, benchmark harness), Python (ML from scratch, GPT-from-scratch and LoRA builds). Go (mcpx scanner work). SQL (bounded SQLite agent over a fixed schema).</p>
       </div>
       <div class="sk">
         <h3>AI red teaming</h3>
-        <p class="skillline"><b>AI red teaming:</b> MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity pinning. Prompt-injection surface review.</p>
+        <p class="field"><b>AI red teaming:</b> MCP tool-poisoning scan. Gateway controls: auth, rate limits, audit log, tool integrity. Prompt-injection surface review.</p>
       </div>
       <div class="sk">
         <h3>Tools</h3>
-        <p class="skillline"><b>Tools:</b> Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest.</p>
+        <p class="field"><b>Tools:</b> Linux (WSL Ubuntu), Git, GitHub Actions, Docker, Kubernetes, pytest.</p>
       </div>
     </div>
-    <div class="proj-grid">
+
+    <div class="proj-grid" style="margin-top:2px">
       <div class="proj" style="grid-column:1 / -1">
         <div class="proj-head">
           <h3><a href="https://github.com/iam-dev-Adarsh/velox-serve">velox-serve</a> <i>· inference server</i></h3>
           <span class="tag">LLM · Serving</span>
         </div>
         <ul>
-          <li><b>Rust inference server</b> with a CUDA-graph speculative draft decoder, an OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard; stack <b>Rust, CUDA, Qwen2.5-3B on 4 GB</b>.</li>
-          <li>Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean <b>23.14 → 25.61 tok/s (+10.7%)</b>; VRAM <b>1.94 GB vs 2.36 GB</b>; <b>greedy parity 20/20</b>; <b>16/16 concurrent requests coherent</b> on the same card.</li>
+          <li><b>Rust inference server</b> with a CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and rate limits, and Next.js dashboard. Stack: <b>Rust, CUDA, Qwen2.5-3B on 4 GB</b>. Live demo: <b>iam-dev-Adarsh--velox-serve-serve.us-east.modal.run</b> and <b>/health</b>.</li>
+          <li>Current benchmark, 2026-12-27, one RTX 3050 Ti 4 GB laptop GPU, Qwen2.5-3B-Instruct Q4_K_M, 20 prompts, temperature 0, max_tokens 32: llama.cpp <b>70.12 mean and 69.17 median tok/s</b>, 2137 MiB, 20/20 valid; velox-serve <b>26.40 mean and 26.98 median tok/s</b>, 2309 MiB, 20/20 valid. About <b>2.5x behind llama.cpp today</b>, being fixed in public. Write-up: <b>benchmarks/llama-cpp-comparison.md</b> and issue #17 comment.
+            <div class="stackline">RUST · CUDA · CUDA GRAPHS · SPECULATIVE DECODING · GGUF Q4_K_M · OPENAI-COMPATIBLE API · NEXT.JS</div>
+          </li>
         </ul>
-        <div class="stackline">RUST · CUDA · CUDA GRAPHS · SPECULATIVE DECODING · GGUF Q4_K_M · OPENAI-COMPATIBLE API · NEXT.JS</div>
       </div>
+
       <div class="proj">
         <div class="proj-head">
           <h3><a href="https://github.com/iam-dev-Adarsh/The-first-prinicple">The First Principle</a> <i>· ML from scratch</i></h3>
           <span class="tag">Foundations</span>
         </div>
         <ul>
-          <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts — derivations, runnable scripts and captured runs for each, including the recorded failures (a diverging gradient descent and an overfit forest) kept in the repo on purpose.</li>
+          <li>Rebuilt <b>17 algorithms</b> in NumPy with no library shortcuts: derivations, runnable scripts and captured runs, plus recorded failures (a diverging gradient descent, an overfit forest) kept in the repo on purpose.</li>
         </ul>
         <div class="stackline">NUMPY · LINEAR ALGEBRA · OPTIMIZATION · FROM SCRATCH</div>
       </div>
+
       <div class="proj">
         <div class="proj-head">
           <h3><a href="https://github.com/iam-dev-Adarsh/ai-engineering-capstones">AI Engineering Projects</a> <i>· from scratch</i></h3>
           <span class="tag">Foundations</span>
         </div>
         <ul>
-          <li>GPT from scratch; LoRA fine-tuning; a FastAPI model gateway; hybrid RAG search; a bounded SQLite agent — every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
+          <li>a GPT trained from scratch (tokenizer, attention, training loop and temperature-controlled sampling by hand), LoRA fine-tuning on a small labelled dataset (adapter evaluated against the base model), FastAPI model gateway, hybrid RAG search and bounded SQLite agent over a fixed schema - every part checked with <b>pytest</b> and run by <b>CI</b> on each push.</li>
         </ul>
         <div class="stackline">PYTHON · FASTAPI · LORA · RAG · SQLITE · PYTEST · CI</div>
       </div>
+
+      <div class="proj" style="grid-column:1 / -1">
+        <div class="proj-head">
+          <h3>Earlier measured results</h3>
+          <span class="tag">Separate measurements</span>
+        </div>
+        <ul>
+          <li>Speculative decoding <b>25.61 vs 23.14 tok/s (+10.7 percent)</b>; greedy parity <b>20/20</b>; <b>16/16 concurrent requests coherent</b>; <b>1.94 GB VRAM</b> for that run, on the same 4 GB card with Qwen2.5-3B-Instruct Q4_K_M.</li>
+          <li>Profiling finding on plain decode: the large matmuls already run near the card's bandwidth (about <b>117 GB/s effective</b>), and most of the remaining time per token is many small kernels and copies. Next fix: <b>CUDA graph decode on the plain path</b>.</li>
+        </ul>
+        <div class="stackline">MEASURED · LIMIT WRITTEN DOWN · FIXING IN PUBLIC</div>
+      </div>
+
       <div class="proj" style="grid-column:1 / -1">
         <div class="proj-head">
           <h3>Upstream contributions</h3>
-          <span class="tag">Upstream work</span>
+          <span class="tag">Real PRs, as of today</span>
         </div>
         <ul>
-          <li><b>mcpx</b> — two merged pull requests. <b>Rust-GPU / VulkanShaderExamples</b> — pull request open. <b>Meshery</b> — pull request open.</li>
+          <li><b>mcpx</b>: two merged PRs (#366, #369), including a security fix and tests; one was a tool-poisoning scanner. <b>Rust-GPU / VulkanShaderExamples</b> PR #10 open. <b>meshery/meshery</b> PR #25907 open, waiting on maintainer review. <b>layer5io/docs</b> PR #1426 open, fixing an issue assigned to me by the maintainer.</li>
         </ul>
-        <div class="stackline">RUST · GPU · CLOUD-NATIVE</div>
+        <div class="stackline">RUST · GPU · CLOUD-NATIVE · GO</div>
       </div>
     </div>
   </div>
 </section>
+
+<section>
+  <h2><span>02</span> Education and Availability</h2>
+  <div class="two">
+    <div class="entry">
+      <h3>Education</h3>
+      <p class="field"><b>[COLLEGE NAME TBD]</b> — B.Tech in Electronics and Communication Engineering (ECE), Dr. A.P.J. Abdul Kalam Technical University (AKTU), Uttar Pradesh, India. Graduating 2026. Machine learning studied alongside the degree — linear algebra to neural networks to LLM serving — documented in public.</p>
+    </div>
+    <div>
+      <h3>Availability</h3>
+      <p class="field"><b>Remote.</b> India (UTC+5:30). Open to remote early-career AI infrastructure and inference roles. 1 to 8 pm IST for Europe, 9:30 to 11:30 pm IST for US Pacific. <b>[PHONE TBD]</b></p>
+      <h3 style="margin-top:6px">Languages and working style</h3>
+      <p class="field">English (professional working proficiency) — Hindi (native). Remote-first; overlap with EU and US time zones. Written communicator — benchmark logs, technical notes, clear READMEs. Learning in public: every project published with its derivations and results.</p>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <span>Adarsh Singh — AI Infrastructure &amp; Inference Engineer</span>
+  <span>Adarsh Singh — AI Infrastructure and Inference Engineer</span>
   <span id="live-stamp">STATIC SNAPSHOT</span>
   <span>github.com/iam-dev-Adarsh</span>
 </footer>
