@@ -11,7 +11,7 @@ const NOTES = [
     title: "Why I rebuilt 12 ML algorithms from scratch",
     tag: "Foundations",
     date: "2026-11",
-    link: "https://github.com/iam-dev-Adarsh/The-first-prinicple",
+    link: "https://github.com/iam-dev-Adarsh/The-first-principle",
     blurb: "Calling library.fit() and trusting the output is how bugs survive. Here is what changed when I wrote every gradient myself.",
     sections: [
       ["The problem", "Modern ML feels like a stack of black boxes. `sklearn` gives you an answer, but not the *why*. When a model behaves badly you can't fix what you can't see."],

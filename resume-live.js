@@ -1,6 +1,6 @@
 /* ══ resume-live.js — self-updating resume data layer ══
    Pulls from GitHub on open and patches the resume in place:
-   · algorithm chips + count        ← The-first-prinicple folder listing (auto)
+   · algorithm chips + count        ← The-first-principle folder listing (auto)
    Offline / rate-limited? The baked snapshot in the HTML stays as-is. Never blocks printing. */
 (() => {
   "use strict";
@@ -17,7 +17,7 @@
     .filter(e => e.type === "tree" && !/\//.test(e.path) && !e.path.startsWith("."))
     .map(e => e.path);
 
-  /* ── algorithm chips ← The-first-prinicple folders ── */
+  /* ── algorithm chips ← The-first-principle folders ── */
   function applyAlgos(dirs) {
     const skip = /readme|docs?|notebooks?|scripts?|assets|img|image|images|src|data/i;
     const names = dirs.filter(d => !skip.test(d)).map(d => d.replace(/^\d+[.\-)\s]+/, "").replace(/\s*(U?SL)$/i, "").trim());
@@ -33,7 +33,7 @@
   const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
   Promise.allSettled([
-    json(TREE("The-first-prinicple")).then(j => applyAlgos(topDirs(j.tree || [])))
+    json(TREE("The-first-principle")).then(j => applyAlgos(topDirs(j.tree || [])))
   ]).then(() => {
     const stamp = $("#live-stamp");
     if (stamp) {

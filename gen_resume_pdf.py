@@ -176,7 +176,7 @@ def build():
         "<b>The First Principle</b> - 17 algorithms rebuilt in NumPy with no library shortcuts: "
         "derivations, runnable scripts and captured runs for each; includes decision-region plots and "
         "recorded failures (a diverging gradient descent, an overfit forest), kept in the repo on purpose. "
-        "https://github.com/iam-dev-Adarsh/The-first-prinicple",
+        "https://github.com/iam-dev-Adarsh/The-first-principle",
         bullet,
     ))
     s.append(Paragraph(

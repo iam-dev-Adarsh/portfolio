@@ -55,7 +55,7 @@ story.append(Paragraph(
     "velox-serve - Rust inference server with a CUDA-graph speculative draft decoder, OpenAI-compatible API, per-tenant auth and rate limits, and a Next.js dashboard. Measured on an RTX 3050 Ti (4 GB), Qwen2.5-3B-Instruct Q4_K_M, 20 prompts: mean 23.14 \u2192 25.61 tok/s (+10.7%); median 23.70 vs 25.55; VRAM 1.94 GB vs 2.36 GB; greedy parity 20/20; 16/16 concurrent requests coherent on the same card. https://github.com/iam-dev-Adarsh/velox-serve",
     bullet))
 story.append(Paragraph(
-    "The First Principle - 17 algorithms rebuilt in NumPy with no library shortcuts: derivations, runnable scripts and captured runs for each; includes decision-region plots and recorded failures (a diverging gradient descent, an overfit forest), kept in the repo on purpose. https://github.com/iam-dev-Adarsh/The-first-prinicple",
+    "The First Principle - 17 algorithms rebuilt in NumPy with no library shortcuts: derivations, runnable scripts and captured runs for each; includes decision-region plots and recorded failures (a diverging gradient descent, an overfit forest), kept in the repo on purpose. https://github.com/iam-dev-Adarsh/The-first-principle",
     bullet))
 story.append(Paragraph(
     "AI Engineering Projects - a GPT trained from scratch (tokenizer, attention and training loop by hand, temperature-controlled sampling), LoRA fine-tuning on a small labelled dataset (adapter evaluated against the base model), and a FastAPI model gateway, hybrid RAG search and bounded SQLite agent - every part checked with pytest and run by CI on each push. https://github.com/iam-dev-Adarsh/ai-engineering-capstones",

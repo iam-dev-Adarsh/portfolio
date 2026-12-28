@@ -25,8 +25,8 @@ const CONFIG = {
       title: "The First Principle — ML From Scratch",
       desc: "17 algorithms rebuilt without library shortcuts — gradient descent, linear/logistic/softmax regression, KNN, trees, forests, SVM, XGBoost, k-means, naive Bayes, Q-learning and PCA. Each with a derivation, a runnable script and a captured run.",
       tags: ["NumPy", "Classical ML", "From Scratch"],
-      repo: "The-first-prinicple",
-      link: "https://github.com/iam-dev-Adarsh/The-first-prinicple",
+      repo: "The-first-principle",
+      link: "https://github.com/iam-dev-Adarsh/The-first-principle",
       metric: "17 algos"
     },
     {
@@ -71,11 +71,11 @@ const CONFIG = {
   now: "Now: velox-serve live GPU demo is up. Next: launch posts."
 };
 
-  /* live algo count from The-first-prinicple — count top-level folders whose name starts with a digit */
+  /* live algo count from The-first-principle — count top-level folders whose name starts with a digit */
   function algoCountFromGitHub() {
     var n = 17; /* fallback */
     try {
-      var resp = fetch("https://api.github.com/repos/iam-dev-Adarsh/The-first-prinicple/contents/", {
+      var resp = fetch("https://api.github.com/repos/iam-dev-Adarsh/The-first-principle/contents/", {
         headers: { "Accept": "application/vnd.github+json", "User-Agent": "adarsh-portfolio" }
       });
       if (!resp || !resp.ok) return n;
